@@ -1,0 +1,95 @@
+name: Catalog
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  # Signed files expire after 7 days; sign them again every day.
+  schedule:
+    - cron: "17 4 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  # The socode-catalog tool, pinned: raise it with the plugins that need it.
+  SOCODE_REF: SET_ME_TO_A_SOCODE_COMMIT
+
+jobs:
+  # The tool that later signs. Its own job, so no plugin's build code can
+  # change it.
+  tool:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: socodehq/socode
+          ref: ${{ env.SOCODE_REF }}
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@stable
+      - run: cargo build --locked --release --manifest-path crates/socode-gpui/Cargo.toml -p socode-catalog --target-dir target
+      - run: tar -cf tool.tar -C target/release socode-catalog
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tool
+          path: tool.tar
+          retention-days: 1
+
+  plugins:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 26
+      - name: Build Excalidraw
+        working-directory: plugins/excalidraw
+        run: npm ci --ignore-scripts && npm run build && rm -rf node_modules
+      - run: tar -cf plugins.tar plugins
+      - uses: actions/upload-artifact@v4
+        with:
+          name: plugins
+          path: plugins.tar
+          retention-days: 1
+
+  lint:
+    needs: [tool, plugins]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          merge-multiple: true
+      - run: tar -xf tool.tar && tar -xf plugins.tar && ./socode-catalog lint plugins --shelf official
+
+  # Plugins are only packed here; no plugin code runs beside the key.
+  publish:
+    needs: lint
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment: publish
+    concurrency:
+      group: publish
+      cancel-in-progress: false
+    env:
+      STORE_URL: https://plugins.socode.dev/v1
+      STORE_TOKEN: ${{ secrets.STORE_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          path: built
+          merge-multiple: true
+      - run: tar -xf built/tool.tar -C built && tar -xf built/plugins.tar -C built
+      - name: Fetch the published entries
+        run: node scripts/store.mjs download previous
+      - name: Build and sign
+        env:
+          SOCODE_CATALOG_KEY: ${{ secrets.SOCODE_CATALOG_KEY }}
+        run: built/socode-catalog build built/plugins --shelf official --catalog catalog --previous previous --out out --commit "$GITHUB_SHA"
+      - name: Upload
+        run: node scripts/store.mjs upload out

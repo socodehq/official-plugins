@@ -1,0 +1,14 @@
+{
+  "tagline": "Draw diagrams beside your code.",
+  "build": {
+    "kind": "npm",
+    "node": "26"
+  },
+  "files": [
+    "editor",
+    "images",
+    "templates",
+    "THIRD_PARTY_NOTICES.txt"
+  ],
+  "support": "https://github.com/socodehq/official-plugins/issues"
+}

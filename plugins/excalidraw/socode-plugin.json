@@ -1,0 +1,75 @@
+{
+  "manifestVersion": 1,
+  "id": "excalidraw",
+  "name": "Excalidraw",
+  "version": "1.0.0",
+  "description": "Draw and edit .excalidraw diagrams, and .excalidraw.svg and .excalidraw.png images, in SOCode's editor.",
+  "author": {
+    "name": "SOCode",
+    "url": "https://socode.dev"
+  },
+  "license": "MIT",
+  "repository": "https://github.com/socodehq/official-plugins/tree/main/plugins/excalidraw",
+  "icon": "images/icon.svg",
+  "keywords": [
+    "diagram",
+    "drawing",
+    "whiteboard"
+  ],
+  "engines": {
+    "socode": ">=0.1.0"
+  },
+  "execution": "web",
+  "contributes": {
+    "customEditors": [
+      {
+        "id": "excalidraw",
+        "title": "Excalidraw",
+        "icon": "images/tab-icon.png",
+        "extensions": [
+          ".excalidraw",
+          ".excalidraw.json"
+        ],
+        "entry": "editor/index.html",
+        "priority": "default"
+      },
+      {
+        "id": "excalidraw-svg",
+        "title": "Excalidraw",
+        "icon": "images/tab-icon.png",
+        "extensions": [
+          ".excalidraw.svg"
+        ],
+        "entry": "editor/image.html",
+        "priority": "default"
+      },
+      {
+        "id": "excalidraw-png",
+        "title": "Excalidraw",
+        "icon": "images/tab-icon.png",
+        "extensions": [
+          ".excalidraw.png"
+        ],
+        "entry": "editor/image.html",
+        "priority": "default",
+        "contentKind": "bytes"
+      }
+    ],
+    "newFiles": [
+      {
+        "id": "drawing",
+        "title": "New Excalidraw drawing",
+        "extension": ".excalidraw",
+        "template": "templates/empty.excalidraw",
+        "icon": "images/tab-icon.png"
+      }
+    ]
+  },
+  "screenshots": [
+    {
+      "path": "images/editing.jpg",
+      "alt": "A hand-drawn sketch of an app, its API and database in the Excalidraw editor",
+      "caption": "Editing a diagram"
+    }
+  ]
+}

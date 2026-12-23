@@ -1,0 +1,7 @@
+{
+  "tagline": "Stops agents' risky commands and protects your files.",
+  "build": {
+    "kind": "none"
+  },
+  "support": "https://github.com/socodehq/official-plugins/issues"
+}

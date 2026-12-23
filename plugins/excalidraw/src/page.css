@@ -1,0 +1,16 @@
+html, body, #root { height: 100%; margin: 0; overflow: hidden; }
+body { background: var(--socode-background, transparent); }
+.socode-excalidraw-message { box-sizing: border-box; display: flex; height: 100%; align-items: center;
+  justify-content: center; padding: 24px; text-align: center; font: 13px/1.5 system-ui, sans-serif;
+  color: var(--socode-muted-foreground, #737373); background: var(--socode-background, transparent); }
+/* Its library browser is an external site, which the frame cannot reach. */
+.library-menu-browse-button { display: none !important; }
+.socode-excalidraw-save { position: fixed; z-index: 1000; left: 50%; bottom: 24px; transform: translateX(-50%);
+  display: flex; gap: 8px; align-items: center; padding: 8px 8px 8px 14px; border-radius: 8px;
+  font: 13px/1.4 system-ui, sans-serif; color: var(--socode-popover-foreground, #1b1b1f);
+  background: var(--socode-popover, #ffffff); border: 1px solid var(--socode-border, #d0d0d7);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2); }
+.socode-excalidraw-save button { font: inherit; padding: 4px 12px; border-radius: 6px; cursor: pointer;
+  border: 1px solid var(--socode-border, #d0d0d7); color: inherit; background: transparent; }
+.socode-excalidraw-save button:first-of-type { color: var(--socode-primary-foreground, #ffffff);
+  background: var(--socode-primary, #6965db); border-color: transparent; }

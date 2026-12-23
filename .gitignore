@@ -1,0 +1,6 @@
+node_modules/
+.DS_Store
+/plugins/excalidraw/editor/
+/plugins/excalidraw/THIRD_PARTY_NOTICES.txt
+/out/
+*.key
