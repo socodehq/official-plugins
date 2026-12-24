@@ -14,7 +14,7 @@ permissions:
 
 env:
   # The socode-catalog tool, pinned: raise it with the plugins that need it.
-  SOCODE_REF: d4b3e1d25a06abd98e212a9eaeb1ceedaeba542e
+  SOCODE_REF: da893c9486d83e8f2e553de4fb3323bb5be6f7ea
 
 jobs:
   # The tool that later signs. Its own job, so no plugin's build code can
