@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Spreadsheet</title>
+<link rel="stylesheet" href="./app.css">
+<script type="module" src="./app.js"></script>
+</head>
+<body>
+<div id="bar">
+  <input id="place" aria-label="Cell address" title="Go to a cell" spellcheck="false" autocomplete="off">
+  <span id="fx" aria-hidden="true">fx</span>
+  <textarea id="formula" aria-label="Contents of the cell" rows="1" spellcheck="false"></textarea>
+</div>
+<div id="notice" role="status" hidden><span></span><div></div></div>
+<div id="findbar" role="search" hidden>
+  <input id="query" aria-label="Find on this sheet" placeholder="Find on this sheet" spellcheck="false">
+  <output id="matches"></output>
+  <button id="previous" aria-label="Previous match" title="Previous match (⇧↩)"><svg viewBox="0 0 16 16"><path d="M4 10l4-4 4 4"/></svg></button>
+  <button id="next" aria-label="Next match" title="Next match (↩)"><svg viewBox="0 0 16 16"><path d="M4 6l4 4 4-4"/></svg></button>
+  <button id="endfind" aria-label="Close" title="Close (Esc)"><svg viewBox="0 0 16 16"><path d="M4.5 4.5l7 7M11.5 4.5l-7 7"/></svg></button>
+</div>
+<main id="stage">
+  <canvas id="canvas" aria-hidden="true"></canvas>
+  <div id="scroller"><div id="spacer"></div></div>
+  <textarea id="editor" aria-label="Cell" spellcheck="false" autocomplete="off" autocapitalize="off"></textarea>
+  <div id="message">Opening the spreadsheet…</div>
+</main>
+<footer id="foot">
+  <div id="tabs" role="tablist" aria-label="Sheets"></div>
+  <span id="status" role="status"></span>
+  <span id="stats"></span>
+  <button id="openfind" aria-label="Find" title="Find (⌘F)"><svg viewBox="0 0 16 16"><circle cx="7" cy="7" r="3.8"/><path d="M10 10l3.2 3.2"/></svg></button>
+  <button id="out" aria-label="Zoom out" title="Zoom out"><svg viewBox="0 0 16 16"><path d="M4 8h8"/></svg></button>
+  <button id="zoom" title="Back to 100%">100%</button>
+  <button id="in" aria-label="Zoom in" title="Zoom in"><svg viewBox="0 0 16 16"><path d="M4 8h8M8 4v8"/></svg></button>
+</footer>
+<div id="menu" role="menu" hidden></div>
+<div id="live" role="status" aria-live="polite"></div>
+</body>
+</html>

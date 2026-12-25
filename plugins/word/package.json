@@ -1,0 +1,17 @@
+{
+  "name": "socode-word-viewer",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node --test 'test/*.test.ts'"
+  },
+  "dependencies": {
+    "docx-preview": "0.4.1",
+    "fflate": "0.8.3"
+  },
+  "devDependencies": {
+    "@xmldom/xmldom": "0.9.12",
+    "esbuild": "0.28.2"
+  }
+}

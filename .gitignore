@@ -2,5 +2,9 @@ node_modules/
 .DS_Store
 /plugins/excalidraw/editor/
 /plugins/excalidraw/THIRD_PARTY_NOTICES.txt
+/plugins/spreadsheet/editor/
+/plugins/spreadsheet/THIRD_PARTY_NOTICES.txt
+/plugins/word/editor/
+/plugins/word/THIRD_PARTY_NOTICES.txt
 /out/
 *.key

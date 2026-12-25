@@ -1,0 +1,13 @@
+{
+  "tagline": "Edit Excel and OpenDocument workbooks beside your code.",
+  "build": {
+    "kind": "npm",
+    "node": "26"
+  },
+  "files": [
+    "editor",
+    "images",
+    "THIRD_PARTY_NOTICES.txt"
+  ],
+  "support": "https://github.com/socodehq/official-plugins/issues"
+}

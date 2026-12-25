@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Word document</title>
+<link rel="stylesheet" href="./app.css">
+<script type="module" src="./app.js"></script>
+</head>
+<body>
+<div id="findbar" role="search" hidden>
+  <input id="query" aria-label="Find in the document" placeholder="Find in the document" spellcheck="false">
+  <output id="matches"></output>
+  <button id="previous" aria-label="Previous match" title="Previous match (⇧↩)"><svg viewBox="0 0 16 16"><path d="M4 10l4-4 4 4"/></svg></button>
+  <button id="next" aria-label="Next match" title="Next match (↩)"><svg viewBox="0 0 16 16"><path d="M4 6l4 4 4-4"/></svg></button>
+  <button id="endfind" aria-label="Close" title="Close (Esc)"><svg viewBox="0 0 16 16"><path d="M4.5 4.5l7 7M11.5 4.5l-7 7"/></svg></button>
+</div>
+<main id="stage" tabindex="0" aria-label="Document"><div id="paper"></div></main>
+<div id="message">Opening the document…</div>
+<footer id="foot">
+  <span id="place"></span>
+  <span id="status" role="status"></span>
+  <button id="markup" aria-pressed="true" title="Show changes and comments" hidden><svg viewBox="0 0 16 16"><path d="M3 11.5V13h1.5l7-7L10 4.5zM9 13h4"/></svg>Changes</button>
+  <button id="openfind" aria-label="Find" title="Find (⌘F)"><svg viewBox="0 0 16 16"><circle cx="7" cy="7" r="3.8"/><path d="M10 10l3.2 3.2"/></svg></button>
+  <button id="fit" aria-pressed="false" aria-label="Fit the width" title="Fit the width"><svg viewBox="0 0 16 16"><path d="M2.5 4v8M13.5 4v8M5 8h6M6.5 6.5L5 8l1.5 1.5M9.5 6.5L11 8 9.5 9.5"/></svg></button>
+  <button id="out" aria-label="Zoom out" title="Zoom out (⌘−)"><svg viewBox="0 0 16 16"><path d="M4 8h8"/></svg></button>
+  <button id="zoom" title="Back to 100% (⌘0)">100%</button>
+  <button id="in" aria-label="Zoom in" title="Zoom in (⌘+)"><svg viewBox="0 0 16 16"><path d="M4 8h8M8 4v8"/></svg></button>
+</footer>
+<div id="card" role="dialog" hidden></div>
+</body>
+</html>
