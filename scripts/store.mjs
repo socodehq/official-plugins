@@ -38,8 +38,9 @@ if (command === 'download') {
     .filter((entry) => entry.isFile())
     .map((entry) => path.relative(dir, path.join(entry.parentPath, entry.name)))
   // What others point at goes first: packages and images, then roots and
-  // entries, then the lists.
-  const order = (name) => (/^(packages|images)\//.test(name) ? 0 : name.startsWith('roots/') ? 1 : name === 'root.json' ? 2 : name.startsWith('plugins/') ? 3 : 4)
+  // entries, then the lists. The community commit goes last: it says that
+  // everything before it arrived.
+  const order = (name) => (/^(packages|images)\//.test(name) ? 0 : name.startsWith('roots/') ? 1 : name === 'root.json' ? 2 : name.startsWith('plugins/') ? 3 : name === 'community-commit.txt' ? 5 : 4)
   files.sort((a, b) => order(a) - order(b) || a.localeCompare(b))
   for (const name of files) await request(name, { method: 'PUT', body: readFileSync(path.join(dir, name)) })
   console.log(`${files.length} files`)

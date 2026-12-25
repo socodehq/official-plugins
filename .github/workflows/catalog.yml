@@ -7,6 +7,9 @@ on:
   # Signed files expire after 7 days; sign them again every day.
   schedule:
     - cron: "17 4 * * *"
+    # Community plugins merged since the last publish; ends at once when
+    # there are none.
+    - cron: "*/15 * * * *"
   workflow_dispatch:
 
 permissions:
@@ -14,12 +17,87 @@ permissions:
 
 env:
   # The socode-catalog tool, pinned: raise it with the plugins that need it.
-  SOCODE_REF: 187501a1879f24cc3c4def9063147b0c838e9c9c
+  SOCODE_REF: c107fc5f079101775822c7f8f3540b51a04995e5
 
 jobs:
+  # What to publish of the community shelf: its main branch now. This
+  # repository publishes both shelves, so one job at a time writes the
+  # catalog and the signing key is never beside strangers' code.
+  community:
+    runs-on: ubuntu-latest
+    outputs:
+      commit: ${{ steps.plan.outputs.commit }}
+      build: ${{ steps.plan.outputs.build }}
+      builds: ${{ steps.plan.outputs.builds }}
+      go: ${{ steps.plan.outputs.go }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: socodehq/community-plugins
+          ref: main
+          persist-credentials: false
+      - id: plan
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SCHEDULE: ${{ github.event.schedule }}
+        run: |
+          commit=$(git rev-parse HEAD)
+          node scripts/plan.mjs plugins >> "$GITHUB_OUTPUT"
+          echo "commit=$commit" >> "$GITHUB_OUTPUT"
+          go=yes
+          if [ "$SCHEDULE" = "*/15 * * * *" ]; then
+            published=$(curl -fsS --retry 3 --max-time 30 https://plugins.socode.dev/v1/community-commit.txt || true)
+            [ "$published" = "$commit" ] && go=no
+          fi
+          echo "go=$go" >> "$GITHUB_OUTPUT"
+
+  community-build:
+    needs: community
+    if: needs.community.outputs.go == 'yes' && needs.community.outputs.builds != '0'
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.community.outputs.build) }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    # A plugin that fails keeps its listed release; the others are published.
+    continue-on-error: true
+    env:
+      FOLDER: ${{ matrix.folder }}
+      VERSION: ${{ matrix.version }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: socodehq/community-plugins
+          ref: ${{ needs.community.outputs.commit }}
+          persist-credentials: false
+      - if: matrix.kind == 'npm'
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.version }}
+      - if: matrix.kind == 'go'
+        uses: actions/setup-go@v5
+        with:
+          go-version: ${{ matrix.version }}
+          cache: false
+      - if: matrix.kind == 'rust'
+        run: rustup toolchain install "$VERSION" --profile minimal -t aarch64-apple-darwin -t x86_64-apple-darwin && rustup default "$VERSION"
+      - env:
+          BUILD_OFFLINE: ${{ runner.os == 'Linux' && '1' || '0' }}
+        run: node scripts/build.mjs "plugins/$FOLDER" "built/$FOLDER"
+      - id: name
+        run: echo "name=community-${FOLDER/\//--}" >> "$GITHUB_OUTPUT"
+      - run: tar -cf community.tar -C built .
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ steps.name.outputs.name }}
+          path: community.tar
+          retention-days: 1
+
   # The tool that later signs. Its own job, so no plugin's build code can
   # change it.
   tool:
+    needs: community
+    if: needs.community.outputs.go == 'yes'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -37,6 +115,8 @@ jobs:
           retention-days: 1
 
   plugins:
+    needs: community
+    if: needs.community.outputs.go == 'yes'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -67,13 +147,15 @@ jobs:
     steps:
       - uses: actions/download-artifact@v4
         with:
+          pattern: "{tool,plugins}"
           merge-multiple: true
       - run: tar -xf tool.tar && tar -xf plugins.tar && ./socode-catalog lint plugins --shelf official
 
   # Plugins are only packed here; no plugin code runs beside the key.
   publish:
-    needs: lint
-    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: [community, community-build, lint]
+    if: >-
+      !cancelled() && needs.lint.result == 'success' && github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     environment: publish
     concurrency:
@@ -86,11 +168,27 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: socodehq/community-plugins
+          ref: ${{ needs.community.outputs.commit }}
+          path: community
+          persist-credentials: false
       - uses: actions/download-artifact@v4
         with:
-          path: built
-          merge-multiple: true
-      - run: tar -xf built/tool.tar -C built && tar -xf built/plugins.tar -C built
+          path: in
+      # An archive is unpacked over its own plugin only, so one plugin's
+      # build cannot write into another's folder.
+      - name: Put the built plugins in place
+        run: |
+          mkdir built && tar -xf in/tool/tool.tar -C built && tar -xf in/plugins/plugins.tar -C built
+          for archive in in/community-*/community.tar; do
+            [ -f "$archive" ] || continue
+            name=$(basename "$(dirname "$archive")"); name=${name#community-}
+            folder="${name%%--*}/${name#*--}"
+            [ -d "community/plugins/$folder" ] || exit 1
+            tar -xf "$archive" -C community/plugins "./$folder"
+          done
       - name: Fetch the published entries
         run: node scripts/store.mjs download previous
       # Signing must not wait on the counters: without them the index is
@@ -102,6 +200,14 @@ jobs:
       - name: Build and sign
         env:
           SOCODE_CATALOG_KEY: ${{ secrets.SOCODE_CATALOG_KEY }}
-        run: built/socode-catalog build built/plugins --shelf official --catalog catalog --previous previous --counts counts.json --out out --commit "$GITHUB_SHA"
+          COMMUNITY_COMMIT: ${{ needs.community.outputs.commit }}
+        shell: bash # with pipefail, so a failed build stops here
+        run: built/socode-catalog build built/plugins --shelf official --community community/plugins --community-commit "$COMMUNITY_COMMIT" --catalog catalog --previous previous --counts counts.json --out out --commit "$GITHUB_SHA" | tee report.json
       - name: Upload
-        run: node scripts/store.mjs upload out
+        env:
+          COMMUNITY_COMMIT: ${{ needs.community.outputs.commit }}
+        run: |
+          echo "$COMMUNITY_COMMIT" > out/community-commit.txt
+          node scripts/store.mjs upload out
+      - name: Say which community plugins could not be packed
+        run: node -e 'const r = JSON.parse(require("fs").readFileSync("report.json")); if (r.failed.length) { console.error(r.failed.join("\n")); process.exit(1) }'
