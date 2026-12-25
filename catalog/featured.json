@@ -1,3 +1,10 @@
 {
-  "collections": []
+  "collections": [
+    {
+      "id": "made-by-socode",
+      "title": "Made by SOCode",
+      "description": "Office files, a drawing board, a guard for your agents and a dark theme.",
+      "plugins": ["socode.excalidraw", "socode.spreadsheet", "socode.word", "socode.agent-guard", "socode.dracula-theme"]
+    }
+  ]
 }
