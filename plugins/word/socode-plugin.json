@@ -1,0 +1,52 @@
+{
+  "manifestVersion": 1,
+  "id": "word",
+  "name": "Word Documents",
+  "version": "1.0.0",
+  "description": "Read Word documents in SOCode: pages, pictures, tables, notes, tracked changes and comments, drawn from the file itself.",
+  "author": {
+    "name": "SOCode",
+    "url": "https://socode.dev"
+  },
+  "license": "Apache-2.0",
+  "repository": "https://github.com/socodehq/official-plugins/tree/main/plugins/word",
+  "icon": "images/icon.svg",
+  "keywords": [
+    "word",
+    "docx",
+    "document",
+    "office"
+  ],
+  "categories": [
+    "editors"
+  ],
+  "engines": {
+    "socode": ">=0.1.0"
+  },
+  "execution": "web",
+  "contributes": {
+    "customEditors": [
+      {
+        "id": "document",
+        "title": "Word document",
+        "icon": "images/tab-icon.png",
+        "extensions": [
+          ".docx",
+          ".docm",
+          ".dotx",
+          ".dotm"
+        ],
+        "entry": "editor/index.html",
+        "priority": "default",
+        "contentKind": "bytes"
+      }
+    ]
+  },
+  "screenshots": [
+    {
+      "path": "images/reading.jpg",
+      "alt": "A Word document with a table of contents, a list, a comment and tracked changes",
+      "caption": "A document with changes and a comment"
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "manifestVersion": 1,
+  "id": "spreadsheet",
+  "name": "Spreadsheet",
+  "version": "1.0.0",
+  "description": "Open and edit .xlsx, .xlsm and .ods workbooks in SOCode, with formulas that calculate as you type. Older .xls and .xlsb files open to read.",
+  "author": {
+    "name": "SOCode",
+    "url": "https://socode.dev"
+  },
+  "license": "Apache-2.0",
+  "repository": "https://github.com/socodehq/official-plugins/tree/main/plugins/spreadsheet",
+  "icon": "images/icon.svg",
+  "keywords": [
+    "excel",
+    "xlsx",
+    "ods",
+    "table"
+  ],
+  "categories": [
+    "editors"
+  ],
+  "engines": {
+    "socode": ">=0.1.0"
+  },
+  "execution": "web",
+  "contributes": {
+    "customEditors": [
+      {
+        "id": "workbook",
+        "title": "Spreadsheet",
+        "icon": "images/tab-icon.png",
+        "extensions": [
+          ".xlsx",
+          ".xlsm",
+          ".ods",
+          ".xls",
+          ".xlsb"
+        ],
+        "entry": "editor/index.html",
+        "priority": "default",
+        "contentKind": "bytes"
+      }
+    ]
+  },
+  "screenshots": [
+    {
+      "path": "images/budget.jpg",
+      "alt": "A budget workbook with formulas, frozen headings and three sheets",
+      "caption": "A workbook with formulas and frozen rows"
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+:host { display: block; }
+.docx-wrapper { display: flex; flex-flow: column; align-items: center; gap: 18px; width: max-content; min-width: 100%; padding: 22px; background: none; }
+.docx-wrapper > section.docx { flex: none; margin: 0; background: #fff; box-shadow: 0 0 0 1px #0000001f, 0 3px 12px #0000002e; contain: layout paint; -webkit-user-select: text; user-select: text; }
+section.docx > ol { margin: 12px 0 0; padding: 6px 0 0 1.4em; border-top: 1px solid #0005; font-size: 9pt; }
+section.docx > ol li p { margin: 0; }
+.docx-footnote, .docx-endnote { font-size: 0.65em; line-height: 0; vertical-align: super; }
+.docx { hyphens: manual; }
+.docx img { max-width: none; }
+.docx sup, .docx sub { line-height: 0; }
+sup .docx-footnote, sup .docx-endnote { font-size: inherit; vertical-align: baseline; }
+p.more { text-indent: 0 !important; margin-top: 0 !important; }
+p.more::before { display: none !important; }
+p.thin { height: 0; min-height: 0 !important; margin: 0 !important; line-height: 0 !important; }
+p[class*="docx-num-"]::before { display: inline-block; min-width: var(--hang, 0); text-indent: 0; white-space: nowrap; }
+.docx-tab-stop { display: inline-block; width: 2em; height: 0; overflow: hidden; font-size: 0 !important; text-indent: 0; white-space: pre !important; vertical-align: baseline; }
+.docx-tab-stop[data-leader="dots"] { border-bottom: 1.5px dotted currentColor; }
+.docx-tab-stop[data-leader="line"] { border-bottom: 1px solid currentColor; }
+a[data-to] { cursor: pointer; }
+a[data-to]:focus-visible { outline: 2px solid #2563eb; }
+.missing { display: inline-flex; align-items: center; justify-content: center; min-width: 90px; min-height: 40px; max-width: 100%; padding: 6px; border: 1px dashed #0005; background: #0000000a; color: #555; font: 11px/1.35 system-ui, sans-serif; text-align: center; text-indent: 0; white-space: normal; }
+
+ins { color: #0a7a3d; text-decoration: underline; text-underline-offset: 2px; }
+del { color: #b3261e; text-decoration: line-through; }
+.docx-comment-ref { display: inline-block; width: 16px; height: 15px; margin: 0 1px 0 3px; font-size: 0; vertical-align: -1px; cursor: pointer; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 15'%3E%3Cpath d='M3 1h10a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H7.500l-3.500 3v-3H3a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2z' fill='%23e3a008'/%3E%3Cpath d='M4.500 4.500h7M4.500 7.500h4.500' stroke='%23fff' stroke-width='1.300' stroke-linecap='round'/%3E%3C/svg%3E") center / contain no-repeat; }
+.docx-comment-ref:hover { filter: brightness(0.85); }
+.docx-comment-ref:focus-visible { outline: 2px solid #2563eb; }
+.docx-comment-popover { display: none !important; }
+::highlight(docx-comments) { background-color: #ffe9a8; }
+.final del, .final .gone, .final .docx-comment-ref { display: none; }
+.final ins { color: inherit; text-decoration: none; }
+.final { --comment: transparent; }
+::highlight(find) { background-color: #ffe066; color: #000; }
+::highlight(found) { background-color: #ff9632; color: #000; }
