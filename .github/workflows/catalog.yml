@@ -14,7 +14,7 @@ permissions:
 
 env:
   # The socode-catalog tool, pinned: raise it with the plugins that need it.
-  SOCODE_REF: da893c9486d83e8f2e553de4fb3323bb5be6f7ea
+  SOCODE_REF: 187501a1879f24cc3c4def9063147b0c838e9c9c
 
 jobs:
   # The tool that later signs. Its own job, so no plugin's build code can
@@ -87,9 +87,15 @@ jobs:
       - run: tar -xf built/tool.tar -C built && tar -xf built/plugins.tar -C built
       - name: Fetch the published entries
         run: node scripts/store.mjs download previous
+      # Signing must not wait on the counters: without them the index is
+      # published without numbers.
+      - name: Fetch the install counts
+        run: >
+          curl -fsS --retry 3 --max-time 30 "$STORE_URL/counts.json" -o counts.json
+          || printf '{"plugins":{}}' > counts.json
       - name: Build and sign
         env:
           SOCODE_CATALOG_KEY: ${{ secrets.SOCODE_CATALOG_KEY }}
-        run: built/socode-catalog build built/plugins --shelf official --catalog catalog --previous previous --out out --commit "$GITHUB_SHA"
+        run: built/socode-catalog build built/plugins --shelf official --catalog catalog --previous previous --counts counts.json --out out --commit "$GITHUB_SHA"
       - name: Upload
         run: node scripts/store.mjs upload out
