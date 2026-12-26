@@ -1,0 +1,59 @@
+{
+  "manifestVersion": 1,
+  "id": "github-theme",
+  "name": "GitHub Theme for SOCode",
+  "version": "1.0.0",
+  "description": "GitHub's dark, dimmed and light colors for the app, the editor and terminals.",
+  "license": "MIT",
+  "categories": [
+    "themes"
+  ],
+  "keywords": [
+    "github",
+    "dark",
+    "dimmed",
+    "light",
+    "theme"
+  ],
+  "engines": {
+    "socode": ">=0.1.0"
+  },
+  "execution": "data",
+  "contributes": {
+    "themes": [
+      {
+        "id": "github",
+        "title": "GitHub",
+        "path": "themes/github.json"
+      },
+      {
+        "id": "github-dimmed",
+        "title": "GitHub Dimmed",
+        "path": "themes/github-dimmed.json"
+      }
+    ]
+  },
+  "author": {
+    "name": "SOCode",
+    "url": "https://socode.dev"
+  },
+  "repository": "https://github.com/socodehq/official-plugins/tree/main/plugins/github-theme",
+  "icon": "images/icon.svg",
+  "screenshots": [
+    {
+      "path": "images/github.jpg",
+      "alt": "A chat, a TypeScript file and a terminal in SOCode with the GitHub colors",
+      "caption": "GitHub"
+    },
+    {
+      "path": "images/github-dimmed.jpg",
+      "alt": "A chat, a TypeScript file and a terminal in SOCode with the GitHub Dimmed colors",
+      "caption": "GitHub Dimmed"
+    },
+    {
+      "path": "images/light.jpg",
+      "alt": "A chat, a TypeScript file and a terminal in SOCode with the GitHub Light colors",
+      "caption": "GitHub Light"
+    }
+  ]
+}

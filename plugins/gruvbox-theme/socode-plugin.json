@@ -1,0 +1,45 @@
+{
+  "manifestVersion": 1,
+  "id": "gruvbox-theme",
+  "name": "Gruvbox for SOCode",
+  "version": "1.0.0",
+  "description": "Gruvbox's retro, warm dark and light colors for the app, the editor and terminals.",
+  "license": "MIT",
+  "categories": [
+    "themes"
+  ],
+  "keywords": [
+    "gruvbox",
+    "retro",
+    "warm",
+    "dark",
+    "light",
+    "theme"
+  ],
+  "engines": {
+    "socode": ">=0.1.0"
+  },
+  "execution": "data",
+  "contributes": {
+    "themes": [
+      {
+        "id": "gruvbox",
+        "title": "Gruvbox",
+        "path": "themes/gruvbox.json"
+      }
+    ]
+  },
+  "author": {
+    "name": "SOCode",
+    "url": "https://socode.dev"
+  },
+  "repository": "https://github.com/socodehq/official-plugins/tree/main/plugins/gruvbox-theme",
+  "icon": "images/icon.svg",
+  "screenshots": [
+    {
+      "path": "images/gruvbox.jpg",
+      "alt": "A chat, a TypeScript file and a terminal in SOCode with the Gruvbox colors",
+      "caption": "Gruvbox"
+    }
+  ]
+}

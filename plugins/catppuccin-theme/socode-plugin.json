@@ -1,0 +1,70 @@
+{
+  "manifestVersion": 1,
+  "id": "catppuccin-theme",
+  "name": "Catppuccin for SOCode",
+  "version": "1.0.0",
+  "description": "Catppuccin's Mocha, Macchiato, Frappé and Latte for the app, the editor and terminals.",
+  "license": "MIT",
+  "categories": [
+    "themes"
+  ],
+  "keywords": [
+    "catppuccin",
+    "mocha",
+    "macchiato",
+    "latte",
+    "pastel",
+    "theme"
+  ],
+  "engines": {
+    "socode": ">=0.1.0"
+  },
+  "execution": "data",
+  "contributes": {
+    "themes": [
+      {
+        "id": "catppuccin-mocha",
+        "title": "Catppuccin Mocha",
+        "path": "themes/catppuccin-mocha.json"
+      },
+      {
+        "id": "catppuccin-macchiato",
+        "title": "Catppuccin Macchiato",
+        "path": "themes/catppuccin-macchiato.json"
+      },
+      {
+        "id": "catppuccin-frappe",
+        "title": "Catppuccin Frappé",
+        "path": "themes/catppuccin-frappe.json"
+      }
+    ]
+  },
+  "author": {
+    "name": "SOCode",
+    "url": "https://socode.dev"
+  },
+  "repository": "https://github.com/socodehq/official-plugins/tree/main/plugins/catppuccin-theme",
+  "icon": "images/icon.svg",
+  "screenshots": [
+    {
+      "path": "images/catppuccin-mocha.jpg",
+      "alt": "A chat, a TypeScript file and a terminal in SOCode with the Catppuccin Mocha colors",
+      "caption": "Catppuccin Mocha"
+    },
+    {
+      "path": "images/catppuccin-macchiato.jpg",
+      "alt": "A chat, a TypeScript file and a terminal in SOCode with the Catppuccin Macchiato colors",
+      "caption": "Catppuccin Macchiato"
+    },
+    {
+      "path": "images/catppuccin-frappe.jpg",
+      "alt": "A chat, a TypeScript file and a terminal in SOCode with the Catppuccin Frappé colors",
+      "caption": "Catppuccin Frappé"
+    },
+    {
+      "path": "images/light.jpg",
+      "alt": "A chat, a TypeScript file and a terminal in SOCode with the Catppuccin Latte colors",
+      "caption": "Catppuccin Latte"
+    }
+  ]
+}

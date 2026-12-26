@@ -1,0 +1,43 @@
+{
+  "manifestVersion": 1,
+  "id": "solarized-theme",
+  "name": "Solarized for SOCode",
+  "version": "1.0.0",
+  "description": "Solarized's precise dark and light colors for the app, the editor and terminals.",
+  "license": "MIT",
+  "categories": [
+    "themes"
+  ],
+  "keywords": [
+    "solarized",
+    "dark",
+    "light",
+    "theme"
+  ],
+  "engines": {
+    "socode": ">=0.1.0"
+  },
+  "execution": "data",
+  "contributes": {
+    "themes": [
+      {
+        "id": "solarized",
+        "title": "Solarized",
+        "path": "themes/solarized.json"
+      }
+    ]
+  },
+  "author": {
+    "name": "SOCode",
+    "url": "https://socode.dev"
+  },
+  "repository": "https://github.com/socodehq/official-plugins/tree/main/plugins/solarized-theme",
+  "icon": "images/icon.svg",
+  "screenshots": [
+    {
+      "path": "images/solarized.jpg",
+      "alt": "A chat, a TypeScript file and a terminal in SOCode with the Solarized colors",
+      "caption": "Solarized"
+    }
+  ]
+}

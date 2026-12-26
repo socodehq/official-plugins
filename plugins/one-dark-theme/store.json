@@ -1,0 +1,7 @@
+{
+  "tagline": "Atom's classic One Dark, with One Light by day.",
+  "build": {
+    "kind": "none"
+  },
+  "support": "https://github.com/socodehq/official-plugins/issues"
+}

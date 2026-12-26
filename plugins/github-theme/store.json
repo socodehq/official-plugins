@@ -1,0 +1,7 @@
+{
+  "tagline": "The colors you review pull requests in, everywhere.",
+  "build": {
+    "kind": "none"
+  },
+  "support": "https://github.com/socodehq/official-plugins/issues"
+}

@@ -1,0 +1,59 @@
+{
+  "manifestVersion": 1,
+  "id": "tokyo-night-theme",
+  "name": "Tokyo Night for SOCode",
+  "version": "1.0.0",
+  "description": "Tokyo Night's night, storm and light colors for the app, the editor and terminals.",
+  "license": "MIT",
+  "categories": [
+    "themes"
+  ],
+  "keywords": [
+    "tokyo night",
+    "storm",
+    "dark",
+    "light",
+    "theme"
+  ],
+  "engines": {
+    "socode": ">=0.1.0"
+  },
+  "execution": "data",
+  "contributes": {
+    "themes": [
+      {
+        "id": "tokyo-night",
+        "title": "Tokyo Night",
+        "path": "themes/tokyo-night.json"
+      },
+      {
+        "id": "tokyo-night-storm",
+        "title": "Tokyo Night Storm",
+        "path": "themes/tokyo-night-storm.json"
+      }
+    ]
+  },
+  "author": {
+    "name": "SOCode",
+    "url": "https://socode.dev"
+  },
+  "repository": "https://github.com/socodehq/official-plugins/tree/main/plugins/tokyo-night-theme",
+  "icon": "images/icon.svg",
+  "screenshots": [
+    {
+      "path": "images/tokyo-night.jpg",
+      "alt": "A chat, a TypeScript file and a terminal in SOCode with the Tokyo Night colors",
+      "caption": "Tokyo Night"
+    },
+    {
+      "path": "images/tokyo-night-storm.jpg",
+      "alt": "A chat, a TypeScript file and a terminal in SOCode with the Tokyo Night Storm colors",
+      "caption": "Tokyo Night Storm"
+    },
+    {
+      "path": "images/light.jpg",
+      "alt": "A chat, a TypeScript file and a terminal in SOCode with the Tokyo Night Light colors",
+      "caption": "Tokyo Night Light"
+    }
+  ]
+}

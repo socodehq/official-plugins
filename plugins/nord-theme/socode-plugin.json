@@ -1,0 +1,44 @@
+{
+  "manifestVersion": 1,
+  "id": "nord-theme",
+  "name": "Nord for SOCode",
+  "version": "1.0.0",
+  "description": "Nord's arctic, north-bluish dark colors for the app, the editor and terminals.",
+  "license": "MIT",
+  "categories": [
+    "themes"
+  ],
+  "keywords": [
+    "nord",
+    "arctic",
+    "blue",
+    "dark",
+    "theme"
+  ],
+  "engines": {
+    "socode": ">=0.1.0"
+  },
+  "execution": "data",
+  "contributes": {
+    "themes": [
+      {
+        "id": "nord",
+        "title": "Nord",
+        "path": "themes/nord.json"
+      }
+    ]
+  },
+  "author": {
+    "name": "SOCode",
+    "url": "https://socode.dev"
+  },
+  "repository": "https://github.com/socodehq/official-plugins/tree/main/plugins/nord-theme",
+  "icon": "images/icon.svg",
+  "screenshots": [
+    {
+      "path": "images/nord.jpg",
+      "alt": "A chat, a TypeScript file and a terminal in SOCode with the Nord colors",
+      "caption": "Nord"
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "manifestVersion": 1,
+  "id": "monokai-theme",
+  "name": "Monokai for SOCode",
+  "version": "1.0.0",
+  "description": "The classic Monokai dark colors for the app, the editor and terminals.",
+  "license": "MIT",
+  "categories": [
+    "themes"
+  ],
+  "keywords": [
+    "monokai",
+    "classic",
+    "dark",
+    "theme"
+  ],
+  "engines": {
+    "socode": ">=0.1.0"
+  },
+  "execution": "data",
+  "contributes": {
+    "themes": [
+      {
+        "id": "monokai",
+        "title": "Monokai",
+        "path": "themes/monokai.json"
+      }
+    ]
+  },
+  "author": {
+    "name": "SOCode",
+    "url": "https://socode.dev"
+  },
+  "repository": "https://github.com/socodehq/official-plugins/tree/main/plugins/monokai-theme",
+  "icon": "images/icon.svg",
+  "screenshots": [
+    {
+      "path": "images/monokai.jpg",
+      "alt": "A chat, a TypeScript file and a terminal in SOCode with the Monokai colors",
+      "caption": "Monokai"
+    }
+  ]
+}
