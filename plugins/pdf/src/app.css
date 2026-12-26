@@ -1,0 +1,77 @@
+@import "pdfjs-dist/web/pdf_viewer.css";
+
+:root {
+  --font: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  --page: var(--socode-background, #ffffff);
+  --ink: var(--socode-foreground, #1b1b1b);
+  --muted: var(--socode-muted-foreground, #77797c);
+  --edge: var(--socode-border, #dcdcdc);
+  --accent: var(--socode-primary, #2563eb);
+  --desk: color-mix(in srgb, var(--ink) 9%, var(--page));
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { height: 100%; margin: 0; }
+body { display: flex; flex-direction: column; overflow: hidden; background: var(--page); color: var(--ink); font: 12px/1.4 var(--font); }
+#bar, #side, #findbar { -webkit-user-select: none; user-select: none; }
+#bar button, #side button, #findbar button, #notice button, #lock button, input, select { font: inherit; color: inherit; }
+#bar button, #findbar button {
+  display: inline-flex; flex: none; align-items: center; justify-content: center; min-width: 26px; height: 24px; padding: 0 5px;
+  border: 0; border-radius: 5px; background: none; color: var(--muted);
+}
+#bar button:hover:enabled, #findbar button:hover, #bar button[aria-expanded="true"] { background: color-mix(in srgb, var(--ink) 9%, transparent); color: var(--ink); }
+#findbar button[aria-pressed="true"] { background: color-mix(in srgb, var(--accent) 24%, transparent); color: var(--ink); }
+#bar button:disabled { opacity: 0.4; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: -1px; }
+#container:focus-visible { outline: none; }
+#bar svg, #findbar svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+
+#bar { display: flex; flex: none; align-items: center; gap: 2px; height: 34px; padding: 0 8px; border-bottom: 1px solid var(--edge); }
+#bar i { flex: none; width: 1px; height: 16px; margin: 0 5px; background: var(--edge); }
+#page { width: 44px; height: 22px; margin-left: 4px; padding: 0 6px; border: 1px solid var(--edge); border-radius: 5px; background: none; text-align: right; font-variant-numeric: tabular-nums; }
+#count { padding: 0 4px; color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+#title { flex: 1; min-width: 0; padding: 0 12px; overflow: hidden; color: var(--muted); text-align: center; text-overflow: ellipsis; white-space: nowrap; }
+#zoom { width: 88px; height: 24px; padding: 0 4px; border: 0; border-radius: 5px; background: transparent; text-align: center; }
+#zoom option { background: var(--page); color: var(--ink); }
+
+#notice { display: flex; flex: none; align-items: center; gap: 12px; padding: 6px 12px; border-bottom: 1px solid var(--edge); background: color-mix(in srgb, var(--accent) 10%, var(--page)); }
+#notice span { flex: 1; min-width: 0; overflow-wrap: anywhere; -webkit-user-select: text; user-select: text; }
+#notice div { display: flex; gap: 6px; }
+#notice button, #lock button { height: 24px; padding: 0 10px; border: 1px solid var(--edge); border-radius: 5px; background: none; }
+
+#stage { position: relative; display: flex; flex: 1; min-height: 0; }
+#side { display: flex; flex: none; flex-direction: column; width: 196px; border-right: 1px solid var(--edge); }
+#sidetabs { display: flex; flex: none; gap: 4px; padding: 6px 8px; }
+#sidetabs button { flex: 1; height: 24px; border: 0; border-radius: 5px; background: none; color: var(--muted); }
+#sidetabs button[aria-selected="true"] { background: color-mix(in srgb, var(--ink) 9%, transparent); color: var(--ink); }
+#thumbs, #outline { flex: 1; min-height: 0; overflow: auto; }
+#thumbs { padding: 4px 0 12px; }
+#thumbs button { display: block; width: 100%; padding: 6px 0 4px; border: 0; background: none; color: var(--muted); font-variant-numeric: tabular-nums; }
+#thumbs button > span { display: block; width: 128px; margin: 0 auto 4px; overflow: hidden; border-radius: 3px; background: #fff; box-shadow: 0 0 0 1px var(--edge); }
+#thumbs button[aria-current="page"] { color: var(--ink); }
+#thumbs button[aria-current="page"] > span { box-shadow: 0 0 0 2px var(--accent); }
+#thumbs canvas { display: block; width: 100%; height: 100%; }
+#outline { padding: 2px 6px 12px; }
+#outline p { padding: 8px; color: var(--muted); }
+#outline ul { margin: 0; padding: 0; list-style: none; }
+#outline ul ul { padding-left: 12px; }
+#outline div { display: flex; align-items: flex-start; }
+#outline .fold { flex: none; width: 18px; height: 24px; padding: 0; border: 0; background: none; color: var(--muted); }
+#outline .fold svg { width: 10px; height: 10px; fill: none; stroke: currentColor; stroke-width: 2; }
+#outline .fold[aria-expanded="true"] svg { transform: rotate(90deg); }
+#outline .go { flex: 1; min-width: 0; padding: 4px 6px; border: 0; border-radius: 5px; background: none; text-align: left; overflow-wrap: anywhere; }
+#outline .go:hover { background: color-mix(in srgb, var(--ink) 9%, transparent); }
+
+#view { position: relative; flex: 1; min-width: 0; background: var(--desk); }
+#container { position: absolute; inset: 0; overflow: auto; }
+.pdfViewer.removePageBorders { padding-bottom: 1px; }
+.pdfViewer.removePageBorders .page { margin: 12px auto; border-radius: 2px; box-shadow: 0 1px 5px #0003; }
+#findbar { position: absolute; z-index: 3; top: 10px; right: 22px; display: flex; align-items: center; gap: 2px; padding: 4px; border: 1px solid var(--edge); border-radius: 8px; background: var(--page); box-shadow: 0 6px 20px #0003; }
+#query { width: 190px; height: 24px; padding: 0 8px; border: 0; background: none; outline: none; }
+#matches { min-width: 60px; padding-right: 6px; color: var(--muted); text-align: right; white-space: nowrap; }
+
+#message, #lock { position: absolute; z-index: 4; inset: 0; margin: 0; padding: 24px; background: var(--page); font-size: 13px; }
+#message { display: grid; place-items: center; color: var(--muted); text-align: center; }
+#lock { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; }
+#lock p { margin: 0; }
+#password { width: 240px; height: 28px; padding: 0 9px; border: 1px solid var(--edge); border-radius: 6px; background: none; }

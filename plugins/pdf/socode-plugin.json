@@ -1,0 +1,54 @@
+{
+  "manifestVersion": 1,
+  "id": "pdf",
+  "name": "PDF Viewer",
+  "version": "1.0.0",
+  "description": "Read PDF files in SOCode: search, contents, page thumbnails, text you can copy, and password-protected documents.",
+  "author": {
+    "name": "SOCode",
+    "url": "https://socode.dev"
+  },
+  "license": "Apache-2.0",
+  "repository": "https://github.com/socodehq/official-plugins/tree/main/plugins/pdf",
+  "icon": "images/icon.svg",
+  "keywords": [
+    "pdf",
+    "document",
+    "viewer",
+    "reader"
+  ],
+  "categories": [
+    "editors"
+  ],
+  "engines": {
+    "socode": ">=0.1.0"
+  },
+  "execution": "web",
+  "contributes": {
+    "customEditors": [
+      {
+        "id": "document",
+        "title": "PDF",
+        "icon": "images/tab-icon.png",
+        "extensions": [
+          ".pdf"
+        ],
+        "entry": "editor/index.html",
+        "priority": "default",
+        "contentKind": "bytes"
+      }
+    ]
+  },
+  "screenshots": [
+    {
+      "path": "images/contents.jpg",
+      "alt": "A PDF handbook with its table of contents in the side bar",
+      "caption": "Contents beside the page"
+    },
+    {
+      "path": "images/search.jpg",
+      "alt": "A search in a PDF with every match marked and page thumbnails in the side bar",
+      "caption": "Search with every match marked"
+    }
+  ]
+}

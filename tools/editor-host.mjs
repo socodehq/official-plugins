@@ -22,7 +22,7 @@ const colors = light
   ? { background: '#ffffff', foreground: '#1c1c1e', 'muted-foreground': '#7c7c80', border: '#dedee0', primary: '#2f6fed', 'primary-foreground': '#ffffff' }
   : { background: '#141415', foreground: '#ececee', 'muted-foreground': '#8b8b90', border: '#333336', primary: '#5b9dff', 'primary-foreground': '#141415' }
 const theme = { dark: !light, tokens: Object.entries(colors).map(([name, value]) => `--socode-${name}:${value};`).join('') }
-const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css' }
+const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.wasm': 'application/wasm' }
 
 let disk = readFileSync(file)
 let current = disk

@@ -1,0 +1,55 @@
+{
+  "manifestVersion": 1,
+  "id": "csv",
+  "name": "CSV Editor",
+  "version": "1.0.0",
+  "description": "Open and edit CSV and TSV files as a table in SOCode, with sorting, filters and search. Only the cells you change are rewritten.",
+  "author": {
+    "name": "SOCode",
+    "url": "https://socode.dev"
+  },
+  "license": "Apache-2.0",
+  "repository": "https://github.com/socodehq/official-plugins/tree/main/plugins/csv",
+  "icon": "images/icon.svg",
+  "keywords": [
+    "csv",
+    "tsv",
+    "table",
+    "data"
+  ],
+  "categories": [
+    "editors"
+  ],
+  "engines": {
+    "socode": ">=0.1.0"
+  },
+  "execution": "web",
+  "contributes": {
+    "customEditors": [
+      {
+        "id": "table",
+        "title": "Table",
+        "icon": "images/tab-icon.png",
+        "extensions": [
+          ".csv",
+          ".tsv"
+        ],
+        "entry": "editor/index.html",
+        "priority": "default",
+        "contentKind": "bytes"
+      }
+    ]
+  },
+  "screenshots": [
+    {
+      "path": "images/filter.jpg",
+      "alt": "A CSV file of orders filtered to the paid ones, sorted by total, with the sum of the selected cells",
+      "caption": "Filtered, sorted and summed"
+    },
+    {
+      "path": "images/edit.jpg",
+      "alt": "A cell being edited in a CSV file while a search marks its matches",
+      "caption": "Edit cells in place"
+    }
+  ]
+}

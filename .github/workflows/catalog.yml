@@ -134,6 +134,12 @@ jobs:
       - name: Build Word Documents
         working-directory: plugins/word
         run: npm ci --ignore-scripts && npm run build && rm -rf node_modules
+      - name: Build PDF Viewer
+        working-directory: plugins/pdf
+        run: npm ci --ignore-scripts && npm run build && rm -rf node_modules
+      - name: Build CSV Editor
+        working-directory: plugins/csv
+        run: npm ci --ignore-scripts && npm run build && rm -rf node_modules
       - run: tar -cf plugins.tar plugins
       - uses: actions/upload-artifact@v4
         with:
