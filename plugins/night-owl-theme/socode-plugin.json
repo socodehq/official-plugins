@@ -1,0 +1,49 @@
+{
+  "manifestVersion": 1,
+  "id": "night-owl-theme",
+  "name": "Night Owl for SOCode",
+  "version": "1.0.0",
+  "description": "Night Owl's deep blue, and Light Owl by day, for the app, the editor and terminals.",
+  "license": "MIT",
+  "categories": [
+    "themes"
+  ],
+  "keywords": [
+    "night owl",
+    "light owl",
+    "blue",
+    "dark",
+    "theme"
+  ],
+  "engines": {
+    "socode": ">=0.1.0"
+  },
+  "execution": "data",
+  "contributes": {
+    "themes": [
+      {
+        "id": "night-owl",
+        "title": "Night Owl",
+        "path": "themes/night-owl.json"
+      }
+    ]
+  },
+  "author": {
+    "name": "SOCode",
+    "url": "https://socode.dev"
+  },
+  "repository": "https://github.com/socodehq/official-plugins/tree/main/plugins/night-owl-theme",
+  "icon": "images/icon.svg",
+  "screenshots": [
+    {
+      "path": "images/night-owl.jpg",
+      "alt": "A chat, a TypeScript file and a terminal in SOCode with the Night Owl colors",
+      "caption": "Night Owl"
+    },
+    {
+      "path": "images/light.jpg",
+      "alt": "A chat, a TypeScript file and a terminal in SOCode with the Light Owl colors",
+      "caption": "Light Owl"
+    }
+  ]
+}

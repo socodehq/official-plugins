@@ -1,0 +1,73 @@
+{
+  "themeVersion": 1,
+  "variants": {
+    "dark": {
+      "app": {
+        "surface": "#24273a",
+        "panel": "#1e2030",
+        "solid": "#363a4f",
+        "content": "#cad3f5",
+        "accent": "#c6a0f6"
+      },
+      "syntax": {
+        "keyword": "#c6a0f6",
+        "callable": "#8aadf4",
+        "string": "#a6da95",
+        "type": "#eed49f",
+        "tag": "#8aadf4",
+        "number": "#f5a97f",
+        "comment": "#939ab7",
+        "property": "#8aadf4",
+        "meta": "#f5a97f",
+        "invalid": "#ed8796",
+        "heading": "#ed8796"
+      },
+      "terminal": {
+        "foreground": "#cad3f5",
+        "background": "#24273a",
+        "cursor": "#f4dbd6",
+        "selection": "#5b6078",
+        "ansi": [
+          "#494d64", "#ed8796", "#a6da95", "#eed49f",
+          "#8aadf4", "#f5bde6", "#8bd5ca", "#a5adcb",
+          "#5b6078", "#ec7486", "#8ccf7f", "#e1c682",
+          "#78a1f6", "#f2a9dd", "#63cbc0", "#b8c0e0"
+        ]
+      }
+    },
+    "light": {
+      "app": {
+        "surface": "#eff1f5",
+        "panel": "#e6e9ef",
+        "solid": "#ffffff",
+        "content": "#4c4f69",
+        "accent": "#8839ef"
+      },
+      "syntax": {
+        "keyword": "#8839ef",
+        "callable": "#1e66f5",
+        "string": "#40a02b",
+        "type": "#df8e1d",
+        "tag": "#1e66f5",
+        "number": "#fe640b",
+        "comment": "#7c7f93",
+        "property": "#1e66f5",
+        "meta": "#fe640b",
+        "invalid": "#d20f39",
+        "heading": "#d20f39"
+      },
+      "terminal": {
+        "foreground": "#4c4f69",
+        "background": "#eff1f5",
+        "cursor": "#dc8a78",
+        "selection": "#acb0be",
+        "ansi": [
+          "#5c5f77", "#d20f39", "#40a02b", "#df8e1d",
+          "#1e66f5", "#ea76cb", "#179299", "#acb0be",
+          "#6c6f85", "#de293e", "#49af3d", "#eea02d",
+          "#456eff", "#fe85d8", "#2d9fa8", "#bcc0cc"
+        ]
+      }
+    }
+  }
+}

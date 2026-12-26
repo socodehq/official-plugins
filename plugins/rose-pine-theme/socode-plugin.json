@@ -1,0 +1,55 @@
+{
+  "manifestVersion": 1,
+  "id": "rose-pine-theme",
+  "name": "Rosé Pine for SOCode",
+  "version": "1.0.0",
+  "description": "Rosé Pine's main, moon and dawn colors for the app, the editor and terminals.",
+  "license": "MIT",
+  "categories": [
+    "themes"
+  ],
+  "keywords": [
+    "rose pine",
+    "moon",
+    "dawn",
+    "dark",
+    "light",
+    "theme"
+  ],
+  "engines": {
+    "socode": ">=0.1.0"
+  },
+  "execution": "data",
+  "contributes": {
+    "themes": [
+      {
+        "id": "rose-pine",
+        "title": "Rosé Pine",
+        "path": "themes/rose-pine.json"
+      },
+      {
+        "id": "rose-pine-moon",
+        "title": "Rosé Pine Moon",
+        "path": "themes/rose-pine-moon.json"
+      }
+    ]
+  },
+  "author": {
+    "name": "SOCode",
+    "url": "https://socode.dev"
+  },
+  "repository": "https://github.com/socodehq/official-plugins/tree/main/plugins/rose-pine-theme",
+  "icon": "images/icon.svg",
+  "screenshots": [
+    {
+      "path": "images/rose-pine.jpg",
+      "alt": "A chat, a TypeScript file and a terminal in SOCode with the Rosé Pine colors",
+      "caption": "Rosé Pine"
+    },
+    {
+      "path": "images/rose-pine-moon.jpg",
+      "alt": "A chat, a TypeScript file and a terminal in SOCode with the Rosé Pine Moon colors",
+      "caption": "Rosé Pine Moon"
+    }
+  ]
+}

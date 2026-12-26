@@ -1,0 +1,39 @@
+{
+  "themeVersion": 1,
+  "variants": {
+    "dark": {
+      "app": {
+        "surface": "#2e3440",
+        "panel": "#2e3440",
+        "solid": "#3b4252",
+        "content": "#d8dee9",
+        "accent": "#88c0d0"
+      },
+      "syntax": {
+        "keyword": "#81a1c1",
+        "callable": "#88c0d0",
+        "string": "#a3be8c",
+        "type": "#8fbcbb",
+        "tag": "#81a1c1",
+        "number": "#b48ead",
+        "comment": "#616e88",
+        "property": "#d8dee9",
+        "meta": "#d08770",
+        "invalid": "#bf616a",
+        "heading": "#88c0d0"
+      },
+      "terminal": {
+        "foreground": "#d8dee9",
+        "background": "#2e3440",
+        "cursor": "#d8dee9",
+        "selection": "#3f4758",
+        "ansi": [
+          "#3b4252", "#bf616a", "#a3be8c", "#ebcb8b",
+          "#81a1c1", "#b48ead", "#88c0d0", "#e5e9f0",
+          "#4c566a", "#bf616a", "#a3be8c", "#ebcb8b",
+          "#81a1c1", "#b48ead", "#8fbcbb", "#eceff4"
+        ]
+      }
+    }
+  }
+}

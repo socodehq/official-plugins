@@ -1,0 +1,49 @@
+{
+  "manifestVersion": 1,
+  "id": "one-dark-theme",
+  "name": "One Dark for SOCode",
+  "version": "1.0.0",
+  "description": "Atom's One Dark and One Light colors for the app, the editor and terminals.",
+  "license": "MIT",
+  "categories": [
+    "themes"
+  ],
+  "keywords": [
+    "one dark",
+    "one light",
+    "atom",
+    "dark",
+    "theme"
+  ],
+  "engines": {
+    "socode": ">=0.1.0"
+  },
+  "execution": "data",
+  "contributes": {
+    "themes": [
+      {
+        "id": "one-dark",
+        "title": "One Dark",
+        "path": "themes/one-dark.json"
+      }
+    ]
+  },
+  "author": {
+    "name": "SOCode",
+    "url": "https://socode.dev"
+  },
+  "repository": "https://github.com/socodehq/official-plugins/tree/main/plugins/one-dark-theme",
+  "icon": "images/icon.svg",
+  "screenshots": [
+    {
+      "path": "images/one-dark.jpg",
+      "alt": "A chat, a TypeScript file and a terminal in SOCode with the One Dark colors",
+      "caption": "One Dark"
+    },
+    {
+      "path": "images/light.jpg",
+      "alt": "A chat, a TypeScript file and a terminal in SOCode with the One Light colors",
+      "caption": "One Light"
+    }
+  ]
+}

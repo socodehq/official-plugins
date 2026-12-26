@@ -1,0 +1,59 @@
+{
+  "manifestVersion": 1,
+  "id": "ayu-theme",
+  "name": "Ayu for SOCode",
+  "version": "1.0.0",
+  "description": "Ayu's dark, mirage and light colors for the app, the editor and terminals.",
+  "license": "MIT",
+  "categories": [
+    "themes"
+  ],
+  "keywords": [
+    "ayu",
+    "mirage",
+    "dark",
+    "light",
+    "theme"
+  ],
+  "engines": {
+    "socode": ">=0.1.0"
+  },
+  "execution": "data",
+  "contributes": {
+    "themes": [
+      {
+        "id": "ayu",
+        "title": "Ayu",
+        "path": "themes/ayu.json"
+      },
+      {
+        "id": "ayu-mirage",
+        "title": "Ayu Mirage",
+        "path": "themes/ayu-mirage.json"
+      }
+    ]
+  },
+  "author": {
+    "name": "SOCode",
+    "url": "https://socode.dev"
+  },
+  "repository": "https://github.com/socodehq/official-plugins/tree/main/plugins/ayu-theme",
+  "icon": "images/icon.svg",
+  "screenshots": [
+    {
+      "path": "images/ayu.jpg",
+      "alt": "A chat, a TypeScript file and a terminal in SOCode with the Ayu colors",
+      "caption": "Ayu"
+    },
+    {
+      "path": "images/ayu-mirage.jpg",
+      "alt": "A chat, a TypeScript file and a terminal in SOCode with the Ayu Mirage colors",
+      "caption": "Ayu Mirage"
+    },
+    {
+      "path": "images/light.jpg",
+      "alt": "A chat, a TypeScript file and a terminal in SOCode with the Ayu Light colors",
+      "caption": "Ayu Light"
+    }
+  ]
+}
