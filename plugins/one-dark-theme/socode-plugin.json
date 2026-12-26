@@ -2,7 +2,7 @@
   "manifestVersion": 1,
   "id": "one-dark-theme",
   "name": "One Dark for SOCode",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Atom's One Dark and One Light colors for the app, the editor and terminals.",
   "license": "MIT",
   "categories": [

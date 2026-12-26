@@ -2,7 +2,7 @@
   "manifestVersion": 1,
   "id": "catppuccin-theme",
   "name": "Catppuccin for SOCode",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Catppuccin's Mocha, Macchiato, Frappé and Latte for the app, the editor and terminals.",
   "license": "MIT",
   "categories": [

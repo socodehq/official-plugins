@@ -2,7 +2,7 @@
   "manifestVersion": 1,
   "id": "github-theme",
   "name": "GitHub Theme for SOCode",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "GitHub's dark, dimmed and light colors for the app, the editor and terminals.",
   "license": "MIT",
   "categories": [

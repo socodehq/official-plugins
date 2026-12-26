@@ -2,7 +2,7 @@
   "manifestVersion": 1,
   "id": "gruvbox-theme",
   "name": "Gruvbox for SOCode",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Gruvbox's retro, warm dark and light colors for the app, the editor and terminals.",
   "license": "MIT",
   "categories": [
@@ -40,6 +40,11 @@
       "path": "images/gruvbox.jpg",
       "alt": "A chat, a TypeScript file and a terminal in SOCode with the Gruvbox colors",
       "caption": "Gruvbox"
+    },
+    {
+      "path": "images/light.jpg",
+      "alt": "A chat, a TypeScript file and a terminal in SOCode with the Gruvbox Light colors",
+      "caption": "Gruvbox Light"
     }
   ]
 }

@@ -12,7 +12,6 @@ Pick one under Settings → Appearance:
 
 Both become Dawn, the light one, in light mode.
 
-In light mode SOCode draws its own near-white background, so Dawn's cream one does not show; the
-text, code and terminal colors are the theme's.
+![The same window in light mode with the Rosé Pine Dawn colors](images/light.jpg)
 
 The plugin holds colors only and runs no code. Colors by the Rosé Pine project (MIT).

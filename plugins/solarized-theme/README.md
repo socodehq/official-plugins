@@ -8,8 +8,7 @@ editor and terminals.
 Pick **Solarized** under Settings → Appearance. SOCode uses its dark or light side to match your
 appearance setting.
 
-In light mode SOCode draws its own near-white background, so Solarized's cream one does not show;
-the text, code and terminal colors are the theme's.
+![The same window in light mode with the Solarized Light colors](images/light.jpg)
 
 The plugin holds colors only and runs no code. Palette by Ethan Schoonover; colors from [VS
 Code](https://github.com/microsoft/vscode)'s Solarized themes by Microsoft (both MIT).

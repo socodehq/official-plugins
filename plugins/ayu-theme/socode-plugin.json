@@ -2,7 +2,7 @@
   "manifestVersion": 1,
   "id": "ayu-theme",
   "name": "Ayu for SOCode",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Ayu's dark, mirage and light colors for the app, the editor and terminals.",
   "license": "MIT",
   "categories": [
