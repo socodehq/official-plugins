@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>PDF</title>
+<link rel="stylesheet" href="./app.css">
+<script type="module" src="./app.js"></script>
+</head>
+<body>
+<header id="bar" inert>
+  <button id="toggle" aria-label="Pages and contents" title="Pages and contents" aria-expanded="false"><svg viewBox="0 0 16 16"><rect x="2" y="3" width="12" height="10" rx="2"/><path d="M6.5 3v10"/></svg></button>
+  <i></i>
+  <button id="previous" aria-label="Previous page" title="Previous page"><svg viewBox="0 0 16 16"><path d="M4 10l4-4 4 4"/></svg></button>
+  <button id="next" aria-label="Next page" title="Next page"><svg viewBox="0 0 16 16"><path d="M4 6l4 4 4-4"/></svg></button>
+  <input id="page" aria-label="Page" title="Go to a page" spellcheck="false" autocomplete="off">
+  <span id="count"></span>
+  <span id="title"></span>
+  <button id="out" aria-label="Zoom out" title="Zoom out"><svg viewBox="0 0 16 16"><path d="M4 8h8"/></svg></button>
+  <select id="zoom" aria-label="Zoom" title="Zoom">
+    <option value="custom" hidden></option>
+    <option value="page-width">Fit width</option>
+    <option value="page-fit">Fit page</option>
+    <option value="0.5">50%</option>
+    <option value="0.75">75%</option>
+    <option value="1">100%</option>
+    <option value="1.25">125%</option>
+    <option value="1.5">150%</option>
+    <option value="2">200%</option>
+    <option value="3">300%</option>
+    <option value="4">400%</option>
+  </select>
+  <button id="in" aria-label="Zoom in" title="Zoom in"><svg viewBox="0 0 16 16"><path d="M4 8h8M8 4v8"/></svg></button>
+  <i></i>
+  <button id="rotate" aria-label="Rotate" title="Rotate"><svg viewBox="0 0 16 16"><path d="M12.8 6.2A5 5 0 1 0 13 9M13 3v3.4H9.6"/></svg></button>
+  <button id="openfind" aria-label="Find" title="Find (⌘F)"><svg viewBox="0 0 16 16"><circle cx="7" cy="7" r="3.8"/><path d="M10 10l3.2 3.2"/></svg></button>
+</header>
+<div id="notice" role="status" hidden><span></span><div></div></div>
+<main id="stage">
+  <aside id="side" hidden>
+    <div id="sidetabs" role="tablist" aria-label="Side bar">
+      <button id="pagestab" role="tab" aria-selected="true" aria-controls="thumbs">Pages</button>
+      <button id="outlinetab" role="tab" aria-selected="false" aria-controls="outline">Contents</button>
+    </div>
+    <div id="thumbs" role="tabpanel" aria-label="Pages"></div>
+    <div id="outline" role="tabpanel" aria-label="Contents" hidden></div>
+  </aside>
+  <div id="view">
+    <div id="container" tabindex="0"><div id="viewer" class="pdfViewer"></div></div>
+    <div id="findbar" role="search" hidden>
+      <input id="query" aria-label="Find in this document" placeholder="Find in this document" spellcheck="false">
+      <output id="matches"></output>
+      <button id="findcase" aria-label="Match case" title="Match case" aria-pressed="false">Aa</button>
+      <button id="findprevious" aria-label="Previous match" title="Previous match (⇧↩)"><svg viewBox="0 0 16 16"><path d="M4 10l4-4 4 4"/></svg></button>
+      <button id="findnext" aria-label="Next match" title="Next match (↩)"><svg viewBox="0 0 16 16"><path d="M4 6l4 4 4-4"/></svg></button>
+      <button id="endfind" aria-label="Close" title="Close (Esc)"><svg viewBox="0 0 16 16"><path d="M4.5 4.5l7 7M11.5 4.5l-7 7"/></svg></button>
+    </div>
+  </div>
+  <div id="message">Opening the document…</div>
+  <form id="lock" hidden>
+    <p id="locktext">This document is protected with a password.</p>
+    <input id="password" type="password" aria-label="Password" autocomplete="off">
+    <button>Open</button>
+  </form>
+</main>
+</body>
+</html>

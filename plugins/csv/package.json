@@ -1,0 +1,15 @@
+{
+  "name": "socode-csv-editor",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node --test 'test/*.test.ts'"
+  },
+  "dependencies": {
+    "papaparse": "5.7.2"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
+}

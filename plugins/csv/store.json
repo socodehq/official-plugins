@@ -1,0 +1,13 @@
+{
+  "tagline": "Edit CSV and TSV files as a table.",
+  "build": {
+    "kind": "npm",
+    "node": "26"
+  },
+  "files": [
+    "editor",
+    "images",
+    "THIRD_PARTY_NOTICES.txt"
+  ],
+  "support": "https://github.com/socodehq/official-plugins/issues"
+}

@@ -6,5 +6,9 @@ node_modules/
 /plugins/spreadsheet/THIRD_PARTY_NOTICES.txt
 /plugins/word/editor/
 /plugins/word/THIRD_PARTY_NOTICES.txt
+/plugins/pdf/editor/
+/plugins/pdf/THIRD_PARTY_NOTICES.txt
+/plugins/csv/editor/
+/plugins/csv/THIRD_PARTY_NOTICES.txt
 /out/
 *.key
