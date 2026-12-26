@@ -17,7 +17,7 @@ permissions:
 
 env:
   # The socode-catalog tool, pinned: raise it with the plugins that need it.
-  SOCODE_REF: c107fc5f079101775822c7f8f3540b51a04995e5
+  SOCODE_REF: cd7d9f0c86a9515610ea1f8b75e92ef7dcb1b81d
 
 jobs:
   # What to publish of the community shelf: its main branch now. This
@@ -51,54 +51,46 @@ jobs:
           fi
           echo "go=$go" >> "$GITHUB_OUTPUT"
 
+  # Runs no plugin code: it starts a run of its own for each plugin
+  # (community-build.yml) and collects the archives. The only job that may
+  # start runs.
   community-build:
     needs: community
-    if: needs.community.outputs.go == 'yes' && needs.community.outputs.builds != '0'
-    strategy:
-      fail-fast: false
-      matrix: ${{ fromJSON(needs.community.outputs.build) }}
-    runs-on: ${{ matrix.os }}
-    timeout-minutes: 20
-    # A plugin that fails keeps its listed release; the others are published.
-    continue-on-error: true
-    env:
-      FOLDER: ${{ matrix.folder }}
-      VERSION: ${{ matrix.version }}
+    if: github.event_name != 'pull_request' && needs.community.outputs.go == 'yes' && needs.community.outputs.builds != '0'
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    permissions:
+      contents: read
+      actions: write
+    outputs:
+      sha256: ${{ steps.sum.outputs.sha256 }}
     steps:
       - uses: actions/checkout@v4
         with:
-          repository: socodehq/community-plugins
-          ref: ${{ needs.community.outputs.commit }}
           persist-credentials: false
-      - if: matrix.kind == 'npm'
-        uses: actions/setup-node@v4
-        with:
-          node-version: ${{ matrix.version }}
-      - if: matrix.kind == 'go'
-        uses: actions/setup-go@v5
-        with:
-          go-version: ${{ matrix.version }}
-          cache: false
-      - if: matrix.kind == 'rust'
-        run: rustup toolchain install "$VERSION" --profile minimal -t aarch64-apple-darwin -t x86_64-apple-darwin && rustup default "$VERSION"
       - env:
-          BUILD_OFFLINE: ${{ runner.os == 'Linux' && '1' || '0' }}
-        run: node scripts/build.mjs "plugins/$FOLDER" "built/$FOLDER"
-      - id: name
-        run: echo "name=community-${FOLDER/\//--}" >> "$GITHUB_OUTPUT"
-      - run: tar -cf community.tar -C built .
+          GH_TOKEN: ${{ github.token }}
+          COMMIT: ${{ needs.community.outputs.commit }}
+          MATRIX: ${{ needs.community.outputs.build }}
+        run: node scripts/community-builds.mjs archives
+      - run: tar -cf community.tar archives
+      - id: sum
+        run: echo "sha256=$(sha256sum community.tar | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-artifact@v4
         with:
-          name: ${{ steps.name.outputs.name }}
+          name: community
           path: community.tar
           retention-days: 1
 
-  # The tool that later signs. Its own job, so no plugin's build code can
-  # change it.
+  # The tool that later signs. Any job of this run could replace its artifact,
+  # also the plugins' npm packages, so the jobs that use one check it against
+  # the hash this job put out, which no other job can change.
   tool:
     needs: community
     if: needs.community.outputs.go == 'yes'
     runs-on: ubuntu-latest
+    outputs:
+      sha256: ${{ steps.sum.outputs.sha256 }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -108,6 +100,8 @@ jobs:
       - uses: dtolnay/rust-toolchain@stable
       - run: cargo build --locked --release --manifest-path crates/socode-gpui/Cargo.toml -p socode-catalog --target-dir target
       - run: tar -cf tool.tar -C target/release socode-catalog
+      - id: sum
+        run: echo "sha256=$(sha256sum tool.tar | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-artifact@v4
         with:
           name: tool
@@ -118,6 +112,8 @@ jobs:
     needs: community
     if: needs.community.outputs.go == 'yes'
     runs-on: ubuntu-latest
+    outputs:
+      sha256: ${{ steps.sum.outputs.sha256 }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -141,6 +137,8 @@ jobs:
         working-directory: plugins/csv
         run: npm ci --ignore-scripts && npm run build && rm -rf node_modules
       - run: tar -cf plugins.tar plugins
+      - id: sum
+        run: echo "sha256=$(sha256sum plugins.tar | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-artifact@v4
         with:
           name: plugins
@@ -155,11 +153,16 @@ jobs:
         with:
           pattern: "{tool,plugins}"
           merge-multiple: true
+      - name: Check the hashes
+        env:
+          TOOL: ${{ needs.tool.outputs.sha256 }}
+          PLUGINS: ${{ needs.plugins.outputs.sha256 }}
+        run: printf '%s  tool.tar\n%s  plugins.tar\n' "$TOOL" "$PLUGINS" | sha256sum --check --strict
       - run: tar -xf tool.tar && tar -xf plugins.tar && ./socode-catalog lint plugins --shelf official
 
   # Plugins are only packed here; no plugin code runs beside the key.
   publish:
-    needs: [community, community-build, lint]
+    needs: [community, community-build, tool, plugins, lint]
     if: >-
       !cancelled() && needs.lint.result == 'success' && github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
@@ -183,17 +186,33 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           path: in
+          pattern: "{tool,plugins,community}"
+      # The community archive is missing when nothing had to be built.
+      - name: Check the hashes
+        env:
+          TOOL: ${{ needs.tool.outputs.sha256 }}
+          PLUGINS: ${{ needs.plugins.outputs.sha256 }}
+          COMMUNITY: ${{ needs.community-build.outputs.sha256 }}
+        run: |
+          printf '%s  in/tool/tool.tar\n%s  in/plugins/plugins.tar\n' "$TOOL" "$PLUGINS" | sha256sum --check --strict
+          if [ -n "$COMMUNITY" ]; then
+            echo "$COMMUNITY  in/community/community.tar" | sha256sum --check --strict
+          else
+            rm -rf in/community
+          fi
       # An archive is unpacked over its own plugin only, so one plugin's
       # build cannot write into another's folder.
       - name: Put the built plugins in place
         run: |
           mkdir built && tar -xf in/tool/tool.tar -C built && tar -xf in/plugins/plugins.tar -C built
-          for archive in in/community-*/community.tar; do
+          if [ -f in/community/community.tar ]; then tar -xf in/community/community.tar -C in; fi
+          for archive in in/archives/*.tar; do
             [ -f "$archive" ] || continue
-            name=$(basename "$(dirname "$archive")"); name=${name#community-}
+            name=$(basename "$archive" .tar)
             folder="${name%%--*}/${name#*--}"
             [ -d "community/plugins/$folder" ] || exit 1
-            tar -xf "$archive" -C community/plugins "./$folder"
+            # One that does not unpack keeps its listed release.
+            tar -xf "$archive" -C community/plugins "./$folder" || echo "::warning::$folder: its archive cannot be unpacked"
           done
       - name: Fetch the published entries
         run: node scripts/store.mjs download previous
