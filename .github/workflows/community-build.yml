@@ -1,0 +1,54 @@
+name: Community build
+
+# Builds one community plugin, in a run of its own. Whoever controls a job can
+# replace every artifact of its run, so a stranger's build code must never
+# share a run with the signing tool or with another plugin. Started by
+# scripts/community-builds.mjs. No secrets, and a token that can only read.
+run-name: "Build ${{ inputs.folder }} (${{ inputs.tag }})"
+
+on:
+  workflow_dispatch:
+    inputs:
+      folder: { type: string, required: true, description: "<login>/<plugin id>" }
+      commit: { type: string, required: true, description: Commit of community-plugins }
+      kind: { type: choice, required: true, options: [npm, go, rust], description: Build kind }
+      version: { type: string, required: true, description: Toolchain version }
+      os: { type: choice, required: true, options: [ubuntu-latest, macos-latest], description: Runner }
+      tag: { type: string, required: true, description: Names this run for whoever started it }
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ${{ inputs.os }}
+    timeout-minutes: 20
+    env:
+      FOLDER: ${{ inputs.folder }}
+      VERSION: ${{ inputs.version }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: socodehq/community-plugins
+          ref: ${{ inputs.commit }}
+          persist-credentials: false
+      - if: inputs.kind == 'npm'
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ inputs.version }}
+      - if: inputs.kind == 'go'
+        uses: actions/setup-go@v5
+        with:
+          go-version: ${{ inputs.version }}
+          cache: false
+      - if: inputs.kind == 'rust'
+        run: rustup toolchain install "$VERSION" --profile minimal -t aarch64-apple-darwin -t x86_64-apple-darwin && rustup default "$VERSION"
+      - env:
+          BUILD_OFFLINE: ${{ runner.os == 'Linux' && '1' || '0' }}
+        run: node scripts/build.mjs "plugins/$FOLDER" "built/$FOLDER"
+      - run: tar -cf community.tar -C built .
+      - uses: actions/upload-artifact@v4
+        with:
+          name: community
+          path: community.tar
+          retention-days: 1
