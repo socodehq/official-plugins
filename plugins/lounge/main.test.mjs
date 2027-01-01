@@ -157,6 +157,33 @@ test("a page that opens again gets the rooms as they are now", async () => {
   assert.equal(p.sent.filter((m) => m.op === "state" && m.rooms).length, states + 1);
 });
 
+test("a page hidden for a moment keeps its connection, and one that left loses it", async () => {
+  const p = await start();
+  await p.ask({ op: "hello" });
+  await settle();
+  const updates = p.of("status").length;
+  for (let i = 0; i < 5; i++) {
+    await p.ask({ op: "front", on: false });
+    await settle();
+    await p.ask({ op: "front", on: true });
+  }
+  await settle(3200);
+  assert.deepEqual([p.sockets.length, p.sockets[0].open, p.of("status").length], [1, true, updates]);
+  await p.ask({ op: "front", on: false });
+  await settle(3200);
+  assert.equal(p.sockets[0].open, false);
+});
+
+test("the rooms come again when the page asks for them", async () => {
+  const p = await start();
+  await p.ask({ op: "hello" });
+  await settle();
+  const states = p.sent.length;
+  await p.ask({ op: "front", on: true, again: true });
+  await settle();
+  assert.deepEqual([p.sent.length, p.sent.at(-1).rooms], [states + 1, true]);
+});
+
 test("a mention shows a notice and a count, unless you blocked who wrote it", async () => {
   const p = await start({ token: TOKEN, stored: { blocked: [{ account: 9, login: "spam" }] } });
   const mention = (account, login) => p.sockets[0].hear({ ev: "mention", room: "general", message: 1, account, login, text: "hey\n\n@you" });

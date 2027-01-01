@@ -930,7 +930,7 @@ const on = {
     S.writing = writing;
     for (const url of p ? [] : [...pictures.keys()].filter((k) => k.startsWith("photos/"))) pictures.delete(url);
     // The rooms come again, with the pictures or without.
-    post("front", { on: false }).then(() => post("front", { on: true }));
+    post("front", { on: true, again: true }).catch(() => {});
   },
   reports({ reports }) {
     S.reports = reports;

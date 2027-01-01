@@ -5,6 +5,7 @@
 const SERVER = "https://chat.socode.dev";
 const GITHUB = "https://github.com/login/device";
 const LONG_RUN = 5 * 60_000;
+const LEAVE_MS = 3000;
 /** A panel message has to stay under 64 KiB, whatever its characters cost. */
 const SLICE = 15_000;
 const IMAGE_SLICE = 45_000;
@@ -218,16 +219,26 @@ export default function activate(socode) {
     }
     tell(message);
   }
+  let said = null;
   function mentioned(n) {
     unreadMentions = n;
-    socode.statusItem
-      .update({ id: "mentions", text: n ? `Lounge: ${n} mention${n > 1 ? "s" : ""}` : "Lounge", tone: n ? "accent" : "quiet" })
-      .catch(() => {});
+    const text = n ? `Lounge: ${n} mention${n > 1 ? "s" : ""}` : "Lounge";
+    // Every update makes SOCode draw its window again.
+    if (text === said) return;
+    said = text;
+    socode.statusItem.update({ id: "mentions", text, tone: n ? "accent" : "quiet" }).catch(() => {});
   }
 
   // ---- The panel comes and goes
 
+  let leaving;
+  /** SOCode may hide a page for a frame or two; only one that stays hidden has left. */
+  function leave() {
+    clearTimeout(leaving);
+    leaving = setTimeout(front, LEAVE_MS, false);
+  }
   function front(now) {
+    clearTimeout(leaving);
     lastSeen = Date.now();
     if (now === visible) return;
     visible = now;
@@ -361,8 +372,10 @@ export default function activate(socode) {
       front(true);
       return { auth: auth(), conn: status(), options, blocked, seen, agents: strip() };
     },
-    async front({ on }) {
-      front(on === true);
+    async front({ on, again }) {
+      if (on !== true) leave();
+      else if (again === true && visible && socket) present(true);
+      else front(true);
       return true;
     },
     rooms: async () => snapshot,
