@@ -244,6 +244,7 @@ export default function activate(socode) {
     visible = now;
     if (now) {
       mentioned(0);
+      checkAgents(true);
       if (socket) present(true);
       else connect();
     } else if (token && options.notify) present(false);
@@ -257,13 +258,16 @@ export default function activate(socode) {
   // ---- Agents: shown on this Mac only
 
   const working = () => [...agents.values()].some((a) => a.state === "working");
-  async function refreshAgents() {
-    const { sessions } = await socode.agents.sessions({}).catch(() => ({ sessions: [] }));
-    const found = new Map(sessions.map((s) => [s.id, s]));
-    for (const id of agents.keys()) if (!found.has(id)) agents.delete(id);
+  /** As SOCode has them now. It lists the project in front only, so `fresh` alone drops the others. */
+  async function refreshAgents(fresh) {
+    const { sessions } = await socode.agents.sessions({}).catch(() => ({}));
+    if (!sessions) return;
+    const found = new Set(sessions.map((s) => s.id));
+    if (fresh) for (const id of agents.keys()) if (!found.has(id)) agents.delete(id);
     for (const s of sessions) agent(s.id, s.status, String(s.title ?? ""));
   }
   function agent(id, state, title) {
+    if (state === "archived") return void agents.delete(id);
     const old = agents.get(id);
     const next = state === "running" ? "working" : state === "waiting" ? "approval" : old && old.state !== "idle" ? "done" : "idle";
     agents.set(id, { title: title || old?.title || "", state: next, from: old && old.state === next ? old.from : Date.now() });
@@ -273,6 +277,15 @@ export default function activate(socode) {
     tell({ ev: "agents", agents: strip() });
     if (options.share && socket?.open) ask({ op: "state", waiting: working() });
   }
+  /** A change can be missed, and one that comes while the page is hidden never reaches it. */
+  async function checkAgents(always) {
+    const before = JSON.stringify(strip());
+    await refreshAgents(false);
+    if (always || JSON.stringify(strip()) !== before) agentsChanged();
+  }
+  setInterval(() => {
+    if ((visible || options.share) && strip().some((a) => a.state !== "done")) checkAgents(false);
+  }, 5000);
   async function suggest(id) {
     const a = agents.get(id);
     if (suggested || visible || a?.state !== "working" || Date.now() - a.from < LONG_RUN - 1000) return;
@@ -283,7 +296,7 @@ export default function activate(socode) {
   socode.events.on("agent.statusChanged", async ({ session, status: now }) => {
     await loaded;
     agent(session, now);
-    if (!agents.get(session).title) await refreshAgents();
+    if (agents.has(session) && !agents.get(session).title) await refreshAgents(false);
     if (now === "running" && !suggested) setTimeout(() => suggest(session).catch(() => {}), LONG_RUN);
     agentsChanged();
   });
@@ -365,7 +378,7 @@ export default function activate(socode) {
   const handlers = {
     async hello() {
       await loaded;
-      await refreshAgents();
+      await refreshAgents(true);
       // A new page needs the rooms as they are now, even when the last one closed without a word.
       visible = false;
       snapshot = null;

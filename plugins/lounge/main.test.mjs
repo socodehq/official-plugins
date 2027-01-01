@@ -174,6 +174,26 @@ test("a page hidden for a moment keeps its connection, and one that left loses i
   assert.equal(p.sockets[0].open, false);
 });
 
+test("an agent that stopped while the page was hidden, or unheard, is not shown as working", async () => {
+  const sessions = [{ id: "s1", title: "Fix it", status: "running" }];
+  const p = await start({ sessions });
+  const shown = () => p.posted.filter((m) => m.ev === "agents").at(-1)?.agents.map((a) => a.state);
+  assert.equal((await p.ask({ op: "hello" })).agents[0].state, "working");
+  await p.ask({ op: "front", on: false });
+  await settle(3200);
+  sessions[0].status = "idle";
+  await p.events["agent.statusChanged"]({ session: "s1", status: "idle" });
+  await p.ask({ op: "front", on: true });
+  await settle();
+  assert.deepEqual(shown(), ["done"]);
+  await p.events["agent.statusChanged"]({ session: "s1", status: "running" });
+  assert.deepEqual(shown(), ["working"]);
+  await settle(5200);
+  assert.deepEqual(shown(), ["done"], "SOCode says so, though no event came");
+  await p.events["agent.statusChanged"]({ session: "s1", status: "archived" });
+  assert.deepEqual(shown(), []);
+});
+
 test("the rooms come again when the page asks for them", async () => {
   const p = await start();
   await p.ask({ op: "hello" });
