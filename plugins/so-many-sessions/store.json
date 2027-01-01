@@ -1,0 +1,11 @@
+{
+  "tagline": "See what every open session is about, and archive what is done.",
+  "build": {
+    "kind": "none"
+  },
+  "files": [
+    "main.js",
+    "images"
+  ],
+  "support": "https://github.com/socodehq/official-plugins/issues"
+}
