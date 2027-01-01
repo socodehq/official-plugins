@@ -1,0 +1,3827 @@
+{
+ "scenarios": [
+  {
+   "name": "listed",
+   "settleMs": 600,
+   "answers": {
+    "agents.sessions": {
+     "sessions": [
+      {
+       "id": "1",
+       "title": "Fix login",
+       "provider": "claude",
+       "status": "idle",
+       "checkout": "/tmp/demo",
+       "updatedAt": 1798800000000
+      },
+      {
+       "id": "2",
+       "title": "Add search",
+       "provider": "codex",
+       "status": "running",
+       "checkout": "/tmp/trees/search",
+       "updatedAt": 1798800100000
+      },
+      {
+       "id": "3",
+       "title": "Old work",
+       "provider": "claude",
+       "status": "archived",
+       "checkout": "/tmp/demo",
+       "updatedAt": 1
+      },
+      {
+       "id": "4",
+       "title": "Docs",
+       "provider": "claude",
+       "status": "idle",
+       "checkout": "/tmp/trees/docs",
+       "updatedAt": 1798800000500
+      },
+      {
+       "id": "5",
+       "title": "Shared A",
+       "provider": "claude",
+       "status": "idle",
+       "checkout": "/tmp/trees/shared",
+       "updatedAt": 1798800000400
+      },
+      {
+       "id": "6",
+       "title": "Shared B",
+       "provider": "claude",
+       "status": "idle",
+       "checkout": "/tmp/trees/shared",
+       "updatedAt": 1798800000300
+      }
+     ]
+    },
+    "workspace.worktrees": {
+     "worktrees": [
+      {
+       "path": "/tmp/demo",
+       "branch": "master",
+       "main": true
+      },
+      {
+       "path": "/tmp/trees/search",
+       "branch": "feature/search",
+       "main": false
+      },
+      {
+       "path": "/tmp/trees/docs",
+       "branch": "feature/docs",
+       "main": false
+      },
+      {
+       "path": "/tmp/trees/shared",
+       "branch": "feature/shared",
+       "main": false
+      }
+     ]
+    },
+    "agents.transcript": {
+     "session": "1",
+     "messages": [
+      {
+       "index": 0,
+       "role": "user",
+       "text": "Fix the login redirect"
+      },
+      {
+       "index": 1,
+       "role": "assistant",
+       "text": "Done, tests pass."
+      }
+     ]
+    },
+    "agents.ask": {
+     "text": "can_close\nFixes the login redirect. Finished, tests pass.",
+     "provider": "claude"
+    },
+    "agents.archive": {},
+    "agents.focus": {},
+    "workspace.removeWorktree": {},
+    "project.list": {
+     "projects": [
+      {
+       "id": "/tmp/demo",
+       "name": "demo",
+       "root": "/tmp/demo",
+       "checkouts": []
+      },
+      {
+       "id": "/tmp/other",
+       "name": "other",
+       "root": "/tmp/other",
+       "checkouts": []
+      }
+     ]
+    }
+   },
+   "events": [
+    {
+     "cb": "root/head/tools/project:onChange",
+     "args": [
+      "/tmp/demo"
+     ],
+     "edit": true
+    }
+   ]
+  },
+  {
+   "name": "plain archives at once",
+   "settleMs": 600,
+   "answers": {
+    "agents.sessions": {
+     "sessions": [
+      {
+       "id": "1",
+       "title": "Fix login",
+       "provider": "claude",
+       "status": "idle",
+       "checkout": "/tmp/demo",
+       "updatedAt": 1798800000000
+      },
+      {
+       "id": "2",
+       "title": "Add search",
+       "provider": "codex",
+       "status": "running",
+       "checkout": "/tmp/trees/search",
+       "updatedAt": 1798800100000
+      },
+      {
+       "id": "3",
+       "title": "Old work",
+       "provider": "claude",
+       "status": "archived",
+       "checkout": "/tmp/demo",
+       "updatedAt": 1
+      },
+      {
+       "id": "4",
+       "title": "Docs",
+       "provider": "claude",
+       "status": "idle",
+       "checkout": "/tmp/trees/docs",
+       "updatedAt": 1798800000500
+      },
+      {
+       "id": "5",
+       "title": "Shared A",
+       "provider": "claude",
+       "status": "idle",
+       "checkout": "/tmp/trees/shared",
+       "updatedAt": 1798800000400
+      },
+      {
+       "id": "6",
+       "title": "Shared B",
+       "provider": "claude",
+       "status": "idle",
+       "checkout": "/tmp/trees/shared",
+       "updatedAt": 1798800000300
+      }
+     ]
+    },
+    "workspace.worktrees": {
+     "worktrees": [
+      {
+       "path": "/tmp/demo",
+       "branch": "master",
+       "main": true
+      },
+      {
+       "path": "/tmp/trees/search",
+       "branch": "feature/search",
+       "main": false
+      },
+      {
+       "path": "/tmp/trees/docs",
+       "branch": "feature/docs",
+       "main": false
+      },
+      {
+       "path": "/tmp/trees/shared",
+       "branch": "feature/shared",
+       "main": false
+      }
+     ]
+    },
+    "agents.transcript": {
+     "session": "1",
+     "messages": [
+      {
+       "index": 0,
+       "role": "user",
+       "text": "Fix the login redirect"
+      },
+      {
+       "index": 1,
+       "role": "assistant",
+       "text": "Done, tests pass."
+      }
+     ]
+    },
+    "agents.ask": {
+     "text": "can_close\nFixes the login redirect. Finished, tests pass.",
+     "provider": "claude"
+    },
+    "agents.archive": {},
+    "agents.focus": {},
+    "workspace.removeWorktree": {},
+    "project.list": {
+     "projects": [
+      {
+       "id": "/tmp/demo",
+       "name": "demo",
+       "root": "/tmp/demo",
+       "checkouts": []
+      },
+      {
+       "id": "/tmp/other",
+       "name": "other",
+       "root": "/tmp/other",
+       "checkouts": []
+      }
+     ]
+    }
+   },
+   "events": [
+    {
+     "cb": "root/head/tools/project:onChange",
+     "args": [
+      "/tmp/demo"
+     ],
+     "edit": true
+    },
+    {
+     "cb": "root/list/cards/s1/card/actions/archive:onPress",
+     "args": []
+    }
+   ]
+  },
+  {
+   "name": "shared worktree archives at once",
+   "settleMs": 600,
+   "answers": {
+    "agents.sessions": {
+     "sessions": [
+      {
+       "id": "1",
+       "title": "Fix login",
+       "provider": "claude",
+       "status": "idle",
+       "checkout": "/tmp/demo",
+       "updatedAt": 1798800000000
+      },
+      {
+       "id": "2",
+       "title": "Add search",
+       "provider": "codex",
+       "status": "running",
+       "checkout": "/tmp/trees/search",
+       "updatedAt": 1798800100000
+      },
+      {
+       "id": "3",
+       "title": "Old work",
+       "provider": "claude",
+       "status": "archived",
+       "checkout": "/tmp/demo",
+       "updatedAt": 1
+      },
+      {
+       "id": "4",
+       "title": "Docs",
+       "provider": "claude",
+       "status": "idle",
+       "checkout": "/tmp/trees/docs",
+       "updatedAt": 1798800000500
+      },
+      {
+       "id": "5",
+       "title": "Shared A",
+       "provider": "claude",
+       "status": "idle",
+       "checkout": "/tmp/trees/shared",
+       "updatedAt": 1798800000400
+      },
+      {
+       "id": "6",
+       "title": "Shared B",
+       "provider": "claude",
+       "status": "idle",
+       "checkout": "/tmp/trees/shared",
+       "updatedAt": 1798800000300
+      }
+     ]
+    },
+    "workspace.worktrees": {
+     "worktrees": [
+      {
+       "path": "/tmp/demo",
+       "branch": "master",
+       "main": true
+      },
+      {
+       "path": "/tmp/trees/search",
+       "branch": "feature/search",
+       "main": false
+      },
+      {
+       "path": "/tmp/trees/docs",
+       "branch": "feature/docs",
+       "main": false
+      },
+      {
+       "path": "/tmp/trees/shared",
+       "branch": "feature/shared",
+       "main": false
+      }
+     ]
+    },
+    "agents.transcript": {
+     "session": "1",
+     "messages": [
+      {
+       "index": 0,
+       "role": "user",
+       "text": "Fix the login redirect"
+      },
+      {
+       "index": 1,
+       "role": "assistant",
+       "text": "Done, tests pass."
+      }
+     ]
+    },
+    "agents.ask": {
+     "text": "can_close\nFixes the login redirect. Finished, tests pass.",
+     "provider": "claude"
+    },
+    "agents.archive": {},
+    "agents.focus": {},
+    "workspace.removeWorktree": {},
+    "project.list": {
+     "projects": [
+      {
+       "id": "/tmp/demo",
+       "name": "demo",
+       "root": "/tmp/demo",
+       "checkouts": []
+      },
+      {
+       "id": "/tmp/other",
+       "name": "other",
+       "root": "/tmp/other",
+       "checkouts": []
+      }
+     ]
+    }
+   },
+   "events": [
+    {
+     "cb": "root/head/tools/project:onChange",
+     "args": [
+      "/tmp/demo"
+     ],
+     "edit": true
+    },
+    {
+     "cb": "root/list/cards/s5/card/actions/archive:onPress",
+     "args": []
+    }
+   ]
+  },
+  {
+   "name": "running in a worktree asks",
+   "settleMs": 600,
+   "answers": {
+    "agents.sessions": {
+     "sessions": [
+      {
+       "id": "1",
+       "title": "Fix login",
+       "provider": "claude",
+       "status": "idle",
+       "checkout": "/tmp/demo",
+       "updatedAt": 1798800000000
+      },
+      {
+       "id": "2",
+       "title": "Add search",
+       "provider": "codex",
+       "status": "running",
+       "checkout": "/tmp/trees/search",
+       "updatedAt": 1798800100000
+      },
+      {
+       "id": "3",
+       "title": "Old work",
+       "provider": "claude",
+       "status": "archived",
+       "checkout": "/tmp/demo",
+       "updatedAt": 1
+      },
+      {
+       "id": "4",
+       "title": "Docs",
+       "provider": "claude",
+       "status": "idle",
+       "checkout": "/tmp/trees/docs",
+       "updatedAt": 1798800000500
+      },
+      {
+       "id": "5",
+       "title": "Shared A",
+       "provider": "claude",
+       "status": "idle",
+       "checkout": "/tmp/trees/shared",
+       "updatedAt": 1798800000400
+      },
+      {
+       "id": "6",
+       "title": "Shared B",
+       "provider": "claude",
+       "status": "idle",
+       "checkout": "/tmp/trees/shared",
+       "updatedAt": 1798800000300
+      }
+     ]
+    },
+    "workspace.worktrees": {
+     "worktrees": [
+      {
+       "path": "/tmp/demo",
+       "branch": "master",
+       "main": true
+      },
+      {
+       "path": "/tmp/trees/search",
+       "branch": "feature/search",
+       "main": false
+      },
+      {
+       "path": "/tmp/trees/docs",
+       "branch": "feature/docs",
+       "main": false
+      },
+      {
+       "path": "/tmp/trees/shared",
+       "branch": "feature/shared",
+       "main": false
+      }
+     ]
+    },
+    "agents.transcript": {
+     "session": "1",
+     "messages": [
+      {
+       "index": 0,
+       "role": "user",
+       "text": "Fix the login redirect"
+      },
+      {
+       "index": 1,
+       "role": "assistant",
+       "text": "Done, tests pass."
+      }
+     ]
+    },
+    "agents.ask": {
+     "text": "can_close\nFixes the login redirect. Finished, tests pass.",
+     "provider": "claude"
+    },
+    "agents.archive": {},
+    "agents.focus": {},
+    "workspace.removeWorktree": {},
+    "project.list": {
+     "projects": [
+      {
+       "id": "/tmp/demo",
+       "name": "demo",
+       "root": "/tmp/demo",
+       "checkouts": []
+      },
+      {
+       "id": "/tmp/other",
+       "name": "other",
+       "root": "/tmp/other",
+       "checkouts": []
+      }
+     ]
+    }
+   },
+   "events": [
+    {
+     "cb": "root/head/tools/project:onChange",
+     "args": [
+      "/tmp/demo"
+     ],
+     "edit": true
+    },
+    {
+     "cb": "root/list/cards/s2/card/actions/archive:onPress",
+     "args": []
+    }
+   ]
+  },
+  {
+   "name": "cancel keeps it",
+   "settleMs": 600,
+   "answers": {
+    "agents.sessions": {
+     "sessions": [
+      {
+       "id": "1",
+       "title": "Fix login",
+       "provider": "claude",
+       "status": "idle",
+       "checkout": "/tmp/demo",
+       "updatedAt": 1798800000000
+      },
+      {
+       "id": "2",
+       "title": "Add search",
+       "provider": "codex",
+       "status": "running",
+       "checkout": "/tmp/trees/search",
+       "updatedAt": 1798800100000
+      },
+      {
+       "id": "3",
+       "title": "Old work",
+       "provider": "claude",
+       "status": "archived",
+       "checkout": "/tmp/demo",
+       "updatedAt": 1
+      },
+      {
+       "id": "4",
+       "title": "Docs",
+       "provider": "claude",
+       "status": "idle",
+       "checkout": "/tmp/trees/docs",
+       "updatedAt": 1798800000500
+      },
+      {
+       "id": "5",
+       "title": "Shared A",
+       "provider": "claude",
+       "status": "idle",
+       "checkout": "/tmp/trees/shared",
+       "updatedAt": 1798800000400
+      },
+      {
+       "id": "6",
+       "title": "Shared B",
+       "provider": "claude",
+       "status": "idle",
+       "checkout": "/tmp/trees/shared",
+       "updatedAt": 1798800000300
+      }
+     ]
+    },
+    "workspace.worktrees": {
+     "worktrees": [
+      {
+       "path": "/tmp/demo",
+       "branch": "master",
+       "main": true
+      },
+      {
+       "path": "/tmp/trees/search",
+       "branch": "feature/search",
+       "main": false
+      },
+      {
+       "path": "/tmp/trees/docs",
+       "branch": "feature/docs",
+       "main": false
+      },
+      {
+       "path": "/tmp/trees/shared",
+       "branch": "feature/shared",
+       "main": false
+      }
+     ]
+    },
+    "agents.transcript": {
+     "session": "1",
+     "messages": [
+      {
+       "index": 0,
+       "role": "user",
+       "text": "Fix the login redirect"
+      },
+      {
+       "index": 1,
+       "role": "assistant",
+       "text": "Done, tests pass."
+      }
+     ]
+    },
+    "agents.ask": {
+     "text": "can_close\nFixes the login redirect. Finished, tests pass.",
+     "provider": "claude"
+    },
+    "agents.archive": {},
+    "agents.focus": {},
+    "workspace.removeWorktree": {},
+    "project.list": {
+     "projects": [
+      {
+       "id": "/tmp/demo",
+       "name": "demo",
+       "root": "/tmp/demo",
+       "checkouts": []
+      },
+      {
+       "id": "/tmp/other",
+       "name": "other",
+       "root": "/tmp/other",
+       "checkouts": []
+      }
+     ]
+    }
+   },
+   "events": [
+    {
+     "cb": "root/head/tools/project:onChange",
+     "args": [
+      "/tmp/demo"
+     ],
+     "edit": true
+    },
+    {
+     "cb": "root/list/cards/s4/card/actions/archive:onPress",
+     "args": []
+    },
+    {
+     "cb": "root/list/cards/s4/card/ask/cancel:onPress",
+     "args": []
+    }
+   ]
+  },
+  {
+   "name": "archive only",
+   "settleMs": 600,
+   "answers": {
+    "agents.sessions": {
+     "sessions": [
+      {
+       "id": "1",
+       "title": "Fix login",
+       "provider": "claude",
+       "status": "idle",
+       "checkout": "/tmp/demo",
+       "updatedAt": 1798800000000
+      },
+      {
+       "id": "2",
+       "title": "Add search",
+       "provider": "codex",
+       "status": "running",
+       "checkout": "/tmp/trees/search",
+       "updatedAt": 1798800100000
+      },
+      {
+       "id": "3",
+       "title": "Old work",
+       "provider": "claude",
+       "status": "archived",
+       "checkout": "/tmp/demo",
+       "updatedAt": 1
+      },
+      {
+       "id": "4",
+       "title": "Docs",
+       "provider": "claude",
+       "status": "idle",
+       "checkout": "/tmp/trees/docs",
+       "updatedAt": 1798800000500
+      },
+      {
+       "id": "5",
+       "title": "Shared A",
+       "provider": "claude",
+       "status": "idle",
+       "checkout": "/tmp/trees/shared",
+       "updatedAt": 1798800000400
+      },
+      {
+       "id": "6",
+       "title": "Shared B",
+       "provider": "claude",
+       "status": "idle",
+       "checkout": "/tmp/trees/shared",
+       "updatedAt": 1798800000300
+      }
+     ]
+    },
+    "workspace.worktrees": {
+     "worktrees": [
+      {
+       "path": "/tmp/demo",
+       "branch": "master",
+       "main": true
+      },
+      {
+       "path": "/tmp/trees/search",
+       "branch": "feature/search",
+       "main": false
+      },
+      {
+       "path": "/tmp/trees/docs",
+       "branch": "feature/docs",
+       "main": false
+      },
+      {
+       "path": "/tmp/trees/shared",
+       "branch": "feature/shared",
+       "main": false
+      }
+     ]
+    },
+    "agents.transcript": {
+     "session": "1",
+     "messages": [
+      {
+       "index": 0,
+       "role": "user",
+       "text": "Fix the login redirect"
+      },
+      {
+       "index": 1,
+       "role": "assistant",
+       "text": "Done, tests pass."
+      }
+     ]
+    },
+    "agents.ask": {
+     "text": "can_close\nFixes the login redirect. Finished, tests pass.",
+     "provider": "claude"
+    },
+    "agents.archive": {},
+    "agents.focus": {},
+    "workspace.removeWorktree": {},
+    "project.list": {
+     "projects": [
+      {
+       "id": "/tmp/demo",
+       "name": "demo",
+       "root": "/tmp/demo",
+       "checkouts": []
+      },
+      {
+       "id": "/tmp/other",
+       "name": "other",
+       "root": "/tmp/other",
+       "checkouts": []
+      }
+     ]
+    }
+   },
+   "events": [
+    {
+     "cb": "root/head/tools/project:onChange",
+     "args": [
+      "/tmp/demo"
+     ],
+     "edit": true
+    },
+    {
+     "cb": "root/list/cards/s4/card/actions/archive:onPress",
+     "args": []
+    },
+    {
+     "cb": "root/list/cards/s4/card/ask/only:onPress",
+     "args": []
+    }
+   ]
+  },
+  {
+   "name": "archive and delete",
+   "settleMs": 600,
+   "answers": {
+    "agents.sessions": {
+     "sessions": [
+      {
+       "id": "1",
+       "title": "Fix login",
+       "provider": "claude",
+       "status": "idle",
+       "checkout": "/tmp/demo",
+       "updatedAt": 1798800000000
+      },
+      {
+       "id": "2",
+       "title": "Add search",
+       "provider": "codex",
+       "status": "running",
+       "checkout": "/tmp/trees/search",
+       "updatedAt": 1798800100000
+      },
+      {
+       "id": "3",
+       "title": "Old work",
+       "provider": "claude",
+       "status": "archived",
+       "checkout": "/tmp/demo",
+       "updatedAt": 1
+      },
+      {
+       "id": "4",
+       "title": "Docs",
+       "provider": "claude",
+       "status": "idle",
+       "checkout": "/tmp/trees/docs",
+       "updatedAt": 1798800000500
+      },
+      {
+       "id": "5",
+       "title": "Shared A",
+       "provider": "claude",
+       "status": "idle",
+       "checkout": "/tmp/trees/shared",
+       "updatedAt": 1798800000400
+      },
+      {
+       "id": "6",
+       "title": "Shared B",
+       "provider": "claude",
+       "status": "idle",
+       "checkout": "/tmp/trees/shared",
+       "updatedAt": 1798800000300
+      }
+     ]
+    },
+    "workspace.worktrees": {
+     "worktrees": [
+      {
+       "path": "/tmp/demo",
+       "branch": "master",
+       "main": true
+      },
+      {
+       "path": "/tmp/trees/search",
+       "branch": "feature/search",
+       "main": false
+      },
+      {
+       "path": "/tmp/trees/docs",
+       "branch": "feature/docs",
+       "main": false
+      },
+      {
+       "path": "/tmp/trees/shared",
+       "branch": "feature/shared",
+       "main": false
+      }
+     ]
+    },
+    "agents.transcript": {
+     "session": "1",
+     "messages": [
+      {
+       "index": 0,
+       "role": "user",
+       "text": "Fix the login redirect"
+      },
+      {
+       "index": 1,
+       "role": "assistant",
+       "text": "Done, tests pass."
+      }
+     ]
+    },
+    "agents.ask": {
+     "text": "can_close\nFixes the login redirect. Finished, tests pass.",
+     "provider": "claude"
+    },
+    "agents.archive": {},
+    "agents.focus": {},
+    "workspace.removeWorktree": {},
+    "project.list": {
+     "projects": [
+      {
+       "id": "/tmp/demo",
+       "name": "demo",
+       "root": "/tmp/demo",
+       "checkouts": []
+      },
+      {
+       "id": "/tmp/other",
+       "name": "other",
+       "root": "/tmp/other",
+       "checkouts": []
+      }
+     ]
+    }
+   },
+   "events": [
+    {
+     "cb": "root/head/tools/project:onChange",
+     "args": [
+      "/tmp/demo"
+     ],
+     "edit": true
+    },
+    {
+     "cb": "root/list/cards/s4/card/actions/archive:onPress",
+     "args": []
+    },
+    {
+     "cb": "root/list/cards/s4/card/ask/both:onPress",
+     "args": []
+    }
+   ]
+  },
+  {
+   "name": "tag filter",
+   "settleMs": 600,
+   "answers": {
+    "agents.sessions": {
+     "sessions": [
+      {
+       "id": "1",
+       "title": "Fix login",
+       "provider": "claude",
+       "status": "idle",
+       "checkout": "/tmp/demo",
+       "updatedAt": 1798800000000
+      },
+      {
+       "id": "2",
+       "title": "Add search",
+       "provider": "codex",
+       "status": "running",
+       "checkout": "/tmp/trees/search",
+       "updatedAt": 1798800100000
+      },
+      {
+       "id": "3",
+       "title": "Old work",
+       "provider": "claude",
+       "status": "archived",
+       "checkout": "/tmp/demo",
+       "updatedAt": 1
+      },
+      {
+       "id": "4",
+       "title": "Docs",
+       "provider": "claude",
+       "status": "idle",
+       "checkout": "/tmp/trees/docs",
+       "updatedAt": 1798800000500
+      },
+      {
+       "id": "5",
+       "title": "Shared A",
+       "provider": "claude",
+       "status": "idle",
+       "checkout": "/tmp/trees/shared",
+       "updatedAt": 1798800000400
+      },
+      {
+       "id": "6",
+       "title": "Shared B",
+       "provider": "claude",
+       "status": "idle",
+       "checkout": "/tmp/trees/shared",
+       "updatedAt": 1798800000300
+      }
+     ]
+    },
+    "workspace.worktrees": {
+     "worktrees": [
+      {
+       "path": "/tmp/demo",
+       "branch": "master",
+       "main": true
+      },
+      {
+       "path": "/tmp/trees/search",
+       "branch": "feature/search",
+       "main": false
+      },
+      {
+       "path": "/tmp/trees/docs",
+       "branch": "feature/docs",
+       "main": false
+      },
+      {
+       "path": "/tmp/trees/shared",
+       "branch": "feature/shared",
+       "main": false
+      }
+     ]
+    },
+    "agents.transcript": {
+     "session": "1",
+     "messages": [
+      {
+       "index": 0,
+       "role": "user",
+       "text": "Fix the login redirect"
+      },
+      {
+       "index": 1,
+       "role": "assistant",
+       "text": "Done, tests pass."
+      }
+     ]
+    },
+    "agents.ask": {
+     "text": "can_close\nFixes the login redirect. Finished, tests pass.",
+     "provider": "claude"
+    },
+    "agents.archive": {},
+    "agents.focus": {},
+    "workspace.removeWorktree": {},
+    "project.list": {
+     "projects": [
+      {
+       "id": "/tmp/demo",
+       "name": "demo",
+       "root": "/tmp/demo",
+       "checkouts": []
+      },
+      {
+       "id": "/tmp/other",
+       "name": "other",
+       "root": "/tmp/other",
+       "checkouts": []
+      }
+     ]
+    }
+   },
+   "events": [
+    {
+     "cb": "root/head/tools/project:onChange",
+     "args": [
+      "/tmp/demo"
+     ],
+     "edit": true
+    },
+    {
+     "cb": "root/tags/running:onPress",
+     "args": []
+    }
+   ]
+  },
+  {
+   "name": "none open",
+   "settleMs": 600,
+   "answers": {
+    "agents.sessions": {
+     "sessions": []
+    },
+    "workspace.worktrees": {
+     "worktrees": [
+      {
+       "path": "/tmp/demo",
+       "branch": "master",
+       "main": true
+      },
+      {
+       "path": "/tmp/trees/search",
+       "branch": "feature/search",
+       "main": false
+      },
+      {
+       "path": "/tmp/trees/docs",
+       "branch": "feature/docs",
+       "main": false
+      },
+      {
+       "path": "/tmp/trees/shared",
+       "branch": "feature/shared",
+       "main": false
+      }
+     ]
+    },
+    "agents.transcript": {
+     "session": "1",
+     "messages": [
+      {
+       "index": 0,
+       "role": "user",
+       "text": "Fix the login redirect"
+      },
+      {
+       "index": 1,
+       "role": "assistant",
+       "text": "Done, tests pass."
+      }
+     ]
+    },
+    "agents.ask": {
+     "text": "can_close\nFixes the login redirect. Finished, tests pass.",
+     "provider": "claude"
+    },
+    "agents.archive": {},
+    "agents.focus": {},
+    "workspace.removeWorktree": {},
+    "project.list": {
+     "projects": [
+      {
+       "id": "/tmp/demo",
+       "name": "demo",
+       "root": "/tmp/demo",
+       "checkouts": []
+      },
+      {
+       "id": "/tmp/other",
+       "name": "other",
+       "root": "/tmp/other",
+       "checkouts": []
+      }
+     ]
+    }
+   },
+   "events": [
+    {
+     "cb": "root/head/tools/project:onChange",
+     "args": [
+      "/tmp/demo"
+     ],
+     "edit": true
+    }
+   ]
+  },
+  {
+   "name": "sixty sessions",
+   "settleMs": 2500,
+   "answers": {
+    "agents.sessions": {
+     "sessions": [
+      {
+       "id": "100",
+       "title": "A fairly long session title that says what it is about 0",
+       "provider": "claude",
+       "status": "idle",
+       "checkout": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-0",
+       "updatedAt": 1798800000000
+      },
+      {
+       "id": "101",
+       "title": "A fairly long session title that says what it is about 1",
+       "provider": "claude",
+       "status": "idle",
+       "checkout": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-1",
+       "updatedAt": 1798800000001
+      },
+      {
+       "id": "102",
+       "title": "A fairly long session title that says what it is about 2",
+       "provider": "claude",
+       "status": "idle",
+       "checkout": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-2",
+       "updatedAt": 1798800000002
+      },
+      {
+       "id": "103",
+       "title": "A fairly long session title that says what it is about 3",
+       "provider": "claude",
+       "status": "idle",
+       "checkout": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-3",
+       "updatedAt": 1798800000003
+      },
+      {
+       "id": "104",
+       "title": "A fairly long session title that says what it is about 4",
+       "provider": "claude",
+       "status": "idle",
+       "checkout": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-4",
+       "updatedAt": 1798800000004
+      },
+      {
+       "id": "105",
+       "title": "A fairly long session title that says what it is about 5",
+       "provider": "claude",
+       "status": "idle",
+       "checkout": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-5",
+       "updatedAt": 1798800000005
+      },
+      {
+       "id": "106",
+       "title": "A fairly long session title that says what it is about 6",
+       "provider": "claude",
+       "status": "idle",
+       "checkout": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-6",
+       "updatedAt": 1798800000006
+      },
+      {
+       "id": "107",
+       "title": "A fairly long session title that says what it is about 7",
+       "provider": "claude",
+       "status": "idle",
+       "checkout": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-7",
+       "updatedAt": 1798800000007
+      },
+      {
+       "id": "108",
+       "title": "A fairly long session title that says what it is about 8",
+       "provider": "claude",
+       "status": "idle",
+       "checkout": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-8",
+       "updatedAt": 1798800000008
+      },
+      {
+       "id": "109",
+       "title": "A fairly long session title that says what it is about 9",
+       "provider": "claude",
+       "status": "idle",
+       "checkout": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-9",
+       "updatedAt": 1798800000009
+      },
+      {
+       "id": "110",
+       "title": "A fairly long session title that says what it is about 10",
+       "provider": "claude",
+       "status": "idle",
+       "checkout": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-10",
+       "updatedAt": 1798800000010
+      },
+      {
+       "id": "111",
+       "title": "A fairly long session title that says what it is about 11",
+       "provider": "claude",
+       "status": "idle",
+       "checkout": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-11",
+       "updatedAt": 1798800000011
+      },
+      {
+       "id": "112",
+       "title": "A fairly long session title that says what it is about 12",
+       "provider": "claude",
+       "status": "idle",
+       "checkout": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-12",
+       "updatedAt": 1798800000012
+      },
+      {
+       "id": "113",
+       "title": "A fairly long session title that says what it is about 13",
+       "provider": "claude",
+       "status": "idle",
+       "checkout": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-13",
+       "updatedAt": 1798800000013
+      },
+      {
+       "id": "114",
+       "title": "A fairly long session title that says what it is about 14",
+       "provider": "claude",
+       "status": "idle",
+       "checkout": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-14",
+       "updatedAt": 1798800000014
+      },
+      {
+       "id": "115",
+       "title": "A fairly long session title that says what it is about 15",
+       "provider": "claude",
+       "status": "idle",
+       "checkout": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-15",
+       "updatedAt": 1798800000015
+      },
+      {
+       "id": "116",
+       "title": "A fairly long session title that says what it is about 16",
+       "provider": "claude",
+       "status": "idle",
+       "checkout": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-16",
+       "updatedAt": 1798800000016
+      },
+      {
+       "id": "117",
+       "title": "A fairly long session title that says what it is about 17",
+       "provider": "claude",
+       "status": "idle",
+       "checkout": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-17",
+       "updatedAt": 1798800000017
+      },
+      {
+       "id": "118",
+       "title": "A fairly long session title that says what it is about 18",
+       "provider": "claude",
+       "status": "idle",
+       "checkout": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-18",
+       "updatedAt": 1798800000018
+      },
+      {
+       "id": "119",
+       "title": "A fairly long session title that says what it is about 19",
+       "provider": "claude",
+       "status": "idle",
+       "checkout": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-19",
+       "updatedAt": 1798800000019
+      },
+      {
+       "id": "120",
+       "title": "A fairly long session title that says what it is about 20",
+       "provider": "claude",
+       "status": "idle",
+       "checkout": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-20",
+       "updatedAt": 1798800000020
+      },
+      {
+       "id": "121",
+       "title": "A fairly long session title that says what it is about 21",
+       "provider": "claude",
+       "status": "idle",
+       "checkout": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-21",
+       "updatedAt": 1798800000021
+      },
+      {
+       "id": "122",
+       "title": "A fairly long session title that says what it is about 22",
+       "provider": "claude",
+       "status": "idle",
+       "checkout": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-22",
+       "updatedAt": 1798800000022
+      },
+      {
+       "id": "123",
+       "title": "A fairly long session title that says what it is about 23",
+       "provider": "claude",
+       "status": "idle",
+       "checkout": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-23",
+       "updatedAt": 1798800000023
+      },
+      {
+       "id": "124",
+       "title": "A fairly long session title that says what it is about 24",
+       "provider": "claude",
+       "status": "idle",
+       "checkout": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-24",
+       "updatedAt": 1798800000024
+      },
+      {
+       "id": "125",
+       "title": "A fairly long session title that says what it is about 25",
+       "provider": "claude",
+       "status": "idle",
+       "checkout": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-25",
+       "updatedAt": 1798800000025
+      },
+      {
+       "id": "126",
+       "title": "A fairly long session title that says what it is about 26",
+       "provider": "claude",
+       "status": "idle",
+       "checkout": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-26",
+       "updatedAt": 1798800000026
+      },
+      {
+       "id": "127",
+       "title": "A fairly long session title that says what it is about 27",
+       "provider": "claude",
+       "status": "idle",
+       "checkout": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-27",
+       "updatedAt": 1798800000027
+      },
+      {
+       "id": "128",
+       "title": "A fairly long session title that says what it is about 28",
+       "provider": "claude",
+       "status": "idle",
+       "checkout": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-28",
+       "updatedAt": 1798800000028
+      },
+      {
+       "id": "129",
+       "title": "A fairly long session title that says what it is about 29",
+       "provider": "claude",
+       "status": "idle",
+       "checkout": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-29",
+       "updatedAt": 1798800000029
+      },
+      {
+       "id": "130",
+       "title": "A fairly long session title that says what it is about 30",
+       "provider": "claude",
+       "status": "idle",
+       "checkout": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-30",
+       "updatedAt": 1798800000030
+      },
+      {
+       "id": "131",
+       "title": "A fairly long session title that says what it is about 31",
+       "provider": "claude",
+       "status": "idle",
+       "checkout": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-31",
+       "updatedAt": 1798800000031
+      },
+      {
+       "id": "132",
+       "title": "A fairly long session title that says what it is about 32",
+       "provider": "claude",
+       "status": "idle",
+       "checkout": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-32",
+       "updatedAt": 1798800000032
+      },
+      {
+       "id": "133",
+       "title": "A fairly long session title that says what it is about 33",
+       "provider": "claude",
+       "status": "idle",
+       "checkout": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-33",
+       "updatedAt": 1798800000033
+      },
+      {
+       "id": "134",
+       "title": "A fairly long session title that says what it is about 34",
+       "provider": "claude",
+       "status": "idle",
+       "checkout": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-34",
+       "updatedAt": 1798800000034
+      },
+      {
+       "id": "135",
+       "title": "A fairly long session title that says what it is about 35",
+       "provider": "claude",
+       "status": "idle",
+       "checkout": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-35",
+       "updatedAt": 1798800000035
+      },
+      {
+       "id": "136",
+       "title": "A fairly long session title that says what it is about 36",
+       "provider": "claude",
+       "status": "idle",
+       "checkout": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-36",
+       "updatedAt": 1798800000036
+      },
+      {
+       "id": "137",
+       "title": "A fairly long session title that says what it is about 37",
+       "provider": "claude",
+       "status": "idle",
+       "checkout": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-37",
+       "updatedAt": 1798800000037
+      },
+      {
+       "id": "138",
+       "title": "A fairly long session title that says what it is about 38",
+       "provider": "claude",
+       "status": "idle",
+       "checkout": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-38",
+       "updatedAt": 1798800000038
+      },
+      {
+       "id": "139",
+       "title": "A fairly long session title that says what it is about 39",
+       "provider": "claude",
+       "status": "idle",
+       "checkout": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-39",
+       "updatedAt": 1798800000039
+      },
+      {
+       "id": "140",
+       "title": "A fairly long session title that says what it is about 40",
+       "provider": "claude",
+       "status": "idle",
+       "checkout": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-40",
+       "updatedAt": 1798800000040
+      },
+      {
+       "id": "141",
+       "title": "A fairly long session title that says what it is about 41",
+       "provider": "claude",
+       "status": "idle",
+       "checkout": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-41",
+       "updatedAt": 1798800000041
+      },
+      {
+       "id": "142",
+       "title": "A fairly long session title that says what it is about 42",
+       "provider": "claude",
+       "status": "idle",
+       "checkout": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-42",
+       "updatedAt": 1798800000042
+      },
+      {
+       "id": "143",
+       "title": "A fairly long session title that says what it is about 43",
+       "provider": "claude",
+       "status": "idle",
+       "checkout": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-43",
+       "updatedAt": 1798800000043
+      },
+      {
+       "id": "144",
+       "title": "A fairly long session title that says what it is about 44",
+       "provider": "claude",
+       "status": "idle",
+       "checkout": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-44",
+       "updatedAt": 1798800000044
+      },
+      {
+       "id": "145",
+       "title": "A fairly long session title that says what it is about 45",
+       "provider": "claude",
+       "status": "idle",
+       "checkout": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-45",
+       "updatedAt": 1798800000045
+      },
+      {
+       "id": "146",
+       "title": "A fairly long session title that says what it is about 46",
+       "provider": "claude",
+       "status": "idle",
+       "checkout": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-46",
+       "updatedAt": 1798800000046
+      },
+      {
+       "id": "147",
+       "title": "A fairly long session title that says what it is about 47",
+       "provider": "claude",
+       "status": "idle",
+       "checkout": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-47",
+       "updatedAt": 1798800000047
+      },
+      {
+       "id": "148",
+       "title": "A fairly long session title that says what it is about 48",
+       "provider": "claude",
+       "status": "idle",
+       "checkout": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-48",
+       "updatedAt": 1798800000048
+      },
+      {
+       "id": "149",
+       "title": "A fairly long session title that says what it is about 49",
+       "provider": "claude",
+       "status": "idle",
+       "checkout": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-49",
+       "updatedAt": 1798800000049
+      },
+      {
+       "id": "150",
+       "title": "A fairly long session title that says what it is about 50",
+       "provider": "claude",
+       "status": "idle",
+       "checkout": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-50",
+       "updatedAt": 1798800000050
+      },
+      {
+       "id": "151",
+       "title": "A fairly long session title that says what it is about 51",
+       "provider": "claude",
+       "status": "idle",
+       "checkout": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-51",
+       "updatedAt": 1798800000051
+      },
+      {
+       "id": "152",
+       "title": "A fairly long session title that says what it is about 52",
+       "provider": "claude",
+       "status": "idle",
+       "checkout": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-52",
+       "updatedAt": 1798800000052
+      },
+      {
+       "id": "153",
+       "title": "A fairly long session title that says what it is about 53",
+       "provider": "claude",
+       "status": "idle",
+       "checkout": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-53",
+       "updatedAt": 1798800000053
+      },
+      {
+       "id": "154",
+       "title": "A fairly long session title that says what it is about 54",
+       "provider": "claude",
+       "status": "idle",
+       "checkout": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-54",
+       "updatedAt": 1798800000054
+      },
+      {
+       "id": "155",
+       "title": "A fairly long session title that says what it is about 55",
+       "provider": "claude",
+       "status": "idle",
+       "checkout": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-55",
+       "updatedAt": 1798800000055
+      },
+      {
+       "id": "156",
+       "title": "A fairly long session title that says what it is about 56",
+       "provider": "claude",
+       "status": "idle",
+       "checkout": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-56",
+       "updatedAt": 1798800000056
+      },
+      {
+       "id": "157",
+       "title": "A fairly long session title that says what it is about 57",
+       "provider": "claude",
+       "status": "idle",
+       "checkout": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-57",
+       "updatedAt": 1798800000057
+      },
+      {
+       "id": "158",
+       "title": "A fairly long session title that says what it is about 58",
+       "provider": "claude",
+       "status": "idle",
+       "checkout": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-58",
+       "updatedAt": 1798800000058
+      },
+      {
+       "id": "159",
+       "title": "A fairly long session title that says what it is about 59",
+       "provider": "claude",
+       "status": "idle",
+       "checkout": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-59",
+       "updatedAt": 1798800000059
+      }
+     ]
+    },
+    "workspace.worktrees": {
+     "worktrees": [
+      {
+       "path": "/tmp/demo",
+       "branch": "master",
+       "main": true
+      },
+      {
+       "path": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-0",
+       "branch": "imacross/a-long-worktree-folder-name-made-from-the-first-prompt-0",
+       "main": false
+      },
+      {
+       "path": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-1",
+       "branch": "imacross/a-long-worktree-folder-name-made-from-the-first-prompt-1",
+       "main": false
+      },
+      {
+       "path": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-2",
+       "branch": "imacross/a-long-worktree-folder-name-made-from-the-first-prompt-2",
+       "main": false
+      },
+      {
+       "path": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-3",
+       "branch": "imacross/a-long-worktree-folder-name-made-from-the-first-prompt-3",
+       "main": false
+      },
+      {
+       "path": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-4",
+       "branch": "imacross/a-long-worktree-folder-name-made-from-the-first-prompt-4",
+       "main": false
+      },
+      {
+       "path": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-5",
+       "branch": "imacross/a-long-worktree-folder-name-made-from-the-first-prompt-5",
+       "main": false
+      },
+      {
+       "path": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-6",
+       "branch": "imacross/a-long-worktree-folder-name-made-from-the-first-prompt-6",
+       "main": false
+      },
+      {
+       "path": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-7",
+       "branch": "imacross/a-long-worktree-folder-name-made-from-the-first-prompt-7",
+       "main": false
+      },
+      {
+       "path": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-8",
+       "branch": "imacross/a-long-worktree-folder-name-made-from-the-first-prompt-8",
+       "main": false
+      },
+      {
+       "path": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-9",
+       "branch": "imacross/a-long-worktree-folder-name-made-from-the-first-prompt-9",
+       "main": false
+      },
+      {
+       "path": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-10",
+       "branch": "imacross/a-long-worktree-folder-name-made-from-the-first-prompt-10",
+       "main": false
+      },
+      {
+       "path": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-11",
+       "branch": "imacross/a-long-worktree-folder-name-made-from-the-first-prompt-11",
+       "main": false
+      },
+      {
+       "path": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-12",
+       "branch": "imacross/a-long-worktree-folder-name-made-from-the-first-prompt-12",
+       "main": false
+      },
+      {
+       "path": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-13",
+       "branch": "imacross/a-long-worktree-folder-name-made-from-the-first-prompt-13",
+       "main": false
+      },
+      {
+       "path": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-14",
+       "branch": "imacross/a-long-worktree-folder-name-made-from-the-first-prompt-14",
+       "main": false
+      },
+      {
+       "path": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-15",
+       "branch": "imacross/a-long-worktree-folder-name-made-from-the-first-prompt-15",
+       "main": false
+      },
+      {
+       "path": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-16",
+       "branch": "imacross/a-long-worktree-folder-name-made-from-the-first-prompt-16",
+       "main": false
+      },
+      {
+       "path": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-17",
+       "branch": "imacross/a-long-worktree-folder-name-made-from-the-first-prompt-17",
+       "main": false
+      },
+      {
+       "path": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-18",
+       "branch": "imacross/a-long-worktree-folder-name-made-from-the-first-prompt-18",
+       "main": false
+      },
+      {
+       "path": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-19",
+       "branch": "imacross/a-long-worktree-folder-name-made-from-the-first-prompt-19",
+       "main": false
+      },
+      {
+       "path": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-20",
+       "branch": "imacross/a-long-worktree-folder-name-made-from-the-first-prompt-20",
+       "main": false
+      },
+      {
+       "path": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-21",
+       "branch": "imacross/a-long-worktree-folder-name-made-from-the-first-prompt-21",
+       "main": false
+      },
+      {
+       "path": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-22",
+       "branch": "imacross/a-long-worktree-folder-name-made-from-the-first-prompt-22",
+       "main": false
+      },
+      {
+       "path": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-23",
+       "branch": "imacross/a-long-worktree-folder-name-made-from-the-first-prompt-23",
+       "main": false
+      },
+      {
+       "path": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-24",
+       "branch": "imacross/a-long-worktree-folder-name-made-from-the-first-prompt-24",
+       "main": false
+      },
+      {
+       "path": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-25",
+       "branch": "imacross/a-long-worktree-folder-name-made-from-the-first-prompt-25",
+       "main": false
+      },
+      {
+       "path": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-26",
+       "branch": "imacross/a-long-worktree-folder-name-made-from-the-first-prompt-26",
+       "main": false
+      },
+      {
+       "path": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-27",
+       "branch": "imacross/a-long-worktree-folder-name-made-from-the-first-prompt-27",
+       "main": false
+      },
+      {
+       "path": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-28",
+       "branch": "imacross/a-long-worktree-folder-name-made-from-the-first-prompt-28",
+       "main": false
+      },
+      {
+       "path": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-29",
+       "branch": "imacross/a-long-worktree-folder-name-made-from-the-first-prompt-29",
+       "main": false
+      },
+      {
+       "path": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-30",
+       "branch": "imacross/a-long-worktree-folder-name-made-from-the-first-prompt-30",
+       "main": false
+      },
+      {
+       "path": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-31",
+       "branch": "imacross/a-long-worktree-folder-name-made-from-the-first-prompt-31",
+       "main": false
+      },
+      {
+       "path": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-32",
+       "branch": "imacross/a-long-worktree-folder-name-made-from-the-first-prompt-32",
+       "main": false
+      },
+      {
+       "path": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-33",
+       "branch": "imacross/a-long-worktree-folder-name-made-from-the-first-prompt-33",
+       "main": false
+      },
+      {
+       "path": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-34",
+       "branch": "imacross/a-long-worktree-folder-name-made-from-the-first-prompt-34",
+       "main": false
+      },
+      {
+       "path": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-35",
+       "branch": "imacross/a-long-worktree-folder-name-made-from-the-first-prompt-35",
+       "main": false
+      },
+      {
+       "path": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-36",
+       "branch": "imacross/a-long-worktree-folder-name-made-from-the-first-prompt-36",
+       "main": false
+      },
+      {
+       "path": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-37",
+       "branch": "imacross/a-long-worktree-folder-name-made-from-the-first-prompt-37",
+       "main": false
+      },
+      {
+       "path": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-38",
+       "branch": "imacross/a-long-worktree-folder-name-made-from-the-first-prompt-38",
+       "main": false
+      },
+      {
+       "path": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-39",
+       "branch": "imacross/a-long-worktree-folder-name-made-from-the-first-prompt-39",
+       "main": false
+      },
+      {
+       "path": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-40",
+       "branch": "imacross/a-long-worktree-folder-name-made-from-the-first-prompt-40",
+       "main": false
+      },
+      {
+       "path": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-41",
+       "branch": "imacross/a-long-worktree-folder-name-made-from-the-first-prompt-41",
+       "main": false
+      },
+      {
+       "path": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-42",
+       "branch": "imacross/a-long-worktree-folder-name-made-from-the-first-prompt-42",
+       "main": false
+      },
+      {
+       "path": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-43",
+       "branch": "imacross/a-long-worktree-folder-name-made-from-the-first-prompt-43",
+       "main": false
+      },
+      {
+       "path": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-44",
+       "branch": "imacross/a-long-worktree-folder-name-made-from-the-first-prompt-44",
+       "main": false
+      },
+      {
+       "path": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-45",
+       "branch": "imacross/a-long-worktree-folder-name-made-from-the-first-prompt-45",
+       "main": false
+      },
+      {
+       "path": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-46",
+       "branch": "imacross/a-long-worktree-folder-name-made-from-the-first-prompt-46",
+       "main": false
+      },
+      {
+       "path": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-47",
+       "branch": "imacross/a-long-worktree-folder-name-made-from-the-first-prompt-47",
+       "main": false
+      },
+      {
+       "path": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-48",
+       "branch": "imacross/a-long-worktree-folder-name-made-from-the-first-prompt-48",
+       "main": false
+      },
+      {
+       "path": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-49",
+       "branch": "imacross/a-long-worktree-folder-name-made-from-the-first-prompt-49",
+       "main": false
+      },
+      {
+       "path": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-50",
+       "branch": "imacross/a-long-worktree-folder-name-made-from-the-first-prompt-50",
+       "main": false
+      },
+      {
+       "path": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-51",
+       "branch": "imacross/a-long-worktree-folder-name-made-from-the-first-prompt-51",
+       "main": false
+      },
+      {
+       "path": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-52",
+       "branch": "imacross/a-long-worktree-folder-name-made-from-the-first-prompt-52",
+       "main": false
+      },
+      {
+       "path": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-53",
+       "branch": "imacross/a-long-worktree-folder-name-made-from-the-first-prompt-53",
+       "main": false
+      },
+      {
+       "path": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-54",
+       "branch": "imacross/a-long-worktree-folder-name-made-from-the-first-prompt-54",
+       "main": false
+      },
+      {
+       "path": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-55",
+       "branch": "imacross/a-long-worktree-folder-name-made-from-the-first-prompt-55",
+       "main": false
+      },
+      {
+       "path": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-56",
+       "branch": "imacross/a-long-worktree-folder-name-made-from-the-first-prompt-56",
+       "main": false
+      },
+      {
+       "path": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-57",
+       "branch": "imacross/a-long-worktree-folder-name-made-from-the-first-prompt-57",
+       "main": false
+      },
+      {
+       "path": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-58",
+       "branch": "imacross/a-long-worktree-folder-name-made-from-the-first-prompt-58",
+       "main": false
+      },
+      {
+       "path": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-59",
+       "branch": "imacross/a-long-worktree-folder-name-made-from-the-first-prompt-59",
+       "main": false
+      }
+     ]
+    },
+    "agents.transcript": {
+     "session": "1",
+     "messages": [
+      {
+       "index": 0,
+       "role": "user",
+       "text": "Fix the login redirect"
+      },
+      {
+       "index": 1,
+       "role": "assistant",
+       "text": "Done, tests pass."
+      }
+     ]
+    },
+    "agents.ask": {
+     "text": "needs_you\nA long and detailed sentence. A long and detailed sentence. A long and detailed sentence. A long and detailed sentence. A long and detailed sentence. A long and detailed sentence. A long and detailed sentence. A long and detailed sentence. A long and detailed sentence. A long and detailed sentence. A long and detailed sentence. A long and detailed sentence. A long and detailed sentence. A long and detailed sentence. A long and detailed sentence. A long and detailed sentence. A long and detailed sentence. A long and detailed sentence. A long and detailed sentence. A long and detailed sentence. ",
+     "provider": "claude"
+    },
+    "agents.archive": {},
+    "agents.focus": {},
+    "workspace.removeWorktree": {},
+    "project.list": {
+     "projects": [
+      {
+       "id": "/tmp/demo",
+       "name": "demo",
+       "root": "/tmp/demo",
+       "checkouts": []
+      },
+      {
+       "id": "/tmp/other",
+       "name": "other",
+       "root": "/tmp/other",
+       "checkouts": []
+      }
+     ]
+    }
+   },
+   "events": [
+    {
+     "cb": "root/head/tools/project:onChange",
+     "args": [
+      "/tmp/demo"
+     ],
+     "edit": true
+    }
+   ]
+  },
+  {
+   "name": "sixty sessions, last page",
+   "settleMs": 2500,
+   "answers": {
+    "agents.sessions": {
+     "sessions": [
+      {
+       "id": "100",
+       "title": "A fairly long session title that says what it is about 0",
+       "provider": "claude",
+       "status": "idle",
+       "checkout": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-0",
+       "updatedAt": 1798800000000
+      },
+      {
+       "id": "101",
+       "title": "A fairly long session title that says what it is about 1",
+       "provider": "claude",
+       "status": "idle",
+       "checkout": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-1",
+       "updatedAt": 1798800000001
+      },
+      {
+       "id": "102",
+       "title": "A fairly long session title that says what it is about 2",
+       "provider": "claude",
+       "status": "idle",
+       "checkout": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-2",
+       "updatedAt": 1798800000002
+      },
+      {
+       "id": "103",
+       "title": "A fairly long session title that says what it is about 3",
+       "provider": "claude",
+       "status": "idle",
+       "checkout": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-3",
+       "updatedAt": 1798800000003
+      },
+      {
+       "id": "104",
+       "title": "A fairly long session title that says what it is about 4",
+       "provider": "claude",
+       "status": "idle",
+       "checkout": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-4",
+       "updatedAt": 1798800000004
+      },
+      {
+       "id": "105",
+       "title": "A fairly long session title that says what it is about 5",
+       "provider": "claude",
+       "status": "idle",
+       "checkout": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-5",
+       "updatedAt": 1798800000005
+      },
+      {
+       "id": "106",
+       "title": "A fairly long session title that says what it is about 6",
+       "provider": "claude",
+       "status": "idle",
+       "checkout": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-6",
+       "updatedAt": 1798800000006
+      },
+      {
+       "id": "107",
+       "title": "A fairly long session title that says what it is about 7",
+       "provider": "claude",
+       "status": "idle",
+       "checkout": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-7",
+       "updatedAt": 1798800000007
+      },
+      {
+       "id": "108",
+       "title": "A fairly long session title that says what it is about 8",
+       "provider": "claude",
+       "status": "idle",
+       "checkout": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-8",
+       "updatedAt": 1798800000008
+      },
+      {
+       "id": "109",
+       "title": "A fairly long session title that says what it is about 9",
+       "provider": "claude",
+       "status": "idle",
+       "checkout": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-9",
+       "updatedAt": 1798800000009
+      },
+      {
+       "id": "110",
+       "title": "A fairly long session title that says what it is about 10",
+       "provider": "claude",
+       "status": "idle",
+       "checkout": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-10",
+       "updatedAt": 1798800000010
+      },
+      {
+       "id": "111",
+       "title": "A fairly long session title that says what it is about 11",
+       "provider": "claude",
+       "status": "idle",
+       "checkout": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-11",
+       "updatedAt": 1798800000011
+      },
+      {
+       "id": "112",
+       "title": "A fairly long session title that says what it is about 12",
+       "provider": "claude",
+       "status": "idle",
+       "checkout": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-12",
+       "updatedAt": 1798800000012
+      },
+      {
+       "id": "113",
+       "title": "A fairly long session title that says what it is about 13",
+       "provider": "claude",
+       "status": "idle",
+       "checkout": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-13",
+       "updatedAt": 1798800000013
+      },
+      {
+       "id": "114",
+       "title": "A fairly long session title that says what it is about 14",
+       "provider": "claude",
+       "status": "idle",
+       "checkout": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-14",
+       "updatedAt": 1798800000014
+      },
+      {
+       "id": "115",
+       "title": "A fairly long session title that says what it is about 15",
+       "provider": "claude",
+       "status": "idle",
+       "checkout": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-15",
+       "updatedAt": 1798800000015
+      },
+      {
+       "id": "116",
+       "title": "A fairly long session title that says what it is about 16",
+       "provider": "claude",
+       "status": "idle",
+       "checkout": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-16",
+       "updatedAt": 1798800000016
+      },
+      {
+       "id": "117",
+       "title": "A fairly long session title that says what it is about 17",
+       "provider": "claude",
+       "status": "idle",
+       "checkout": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-17",
+       "updatedAt": 1798800000017
+      },
+      {
+       "id": "118",
+       "title": "A fairly long session title that says what it is about 18",
+       "provider": "claude",
+       "status": "idle",
+       "checkout": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-18",
+       "updatedAt": 1798800000018
+      },
+      {
+       "id": "119",
+       "title": "A fairly long session title that says what it is about 19",
+       "provider": "claude",
+       "status": "idle",
+       "checkout": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-19",
+       "updatedAt": 1798800000019
+      },
+      {
+       "id": "120",
+       "title": "A fairly long session title that says what it is about 20",
+       "provider": "claude",
+       "status": "idle",
+       "checkout": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-20",
+       "updatedAt": 1798800000020
+      },
+      {
+       "id": "121",
+       "title": "A fairly long session title that says what it is about 21",
+       "provider": "claude",
+       "status": "idle",
+       "checkout": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-21",
+       "updatedAt": 1798800000021
+      },
+      {
+       "id": "122",
+       "title": "A fairly long session title that says what it is about 22",
+       "provider": "claude",
+       "status": "idle",
+       "checkout": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-22",
+       "updatedAt": 1798800000022
+      },
+      {
+       "id": "123",
+       "title": "A fairly long session title that says what it is about 23",
+       "provider": "claude",
+       "status": "idle",
+       "checkout": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-23",
+       "updatedAt": 1798800000023
+      },
+      {
+       "id": "124",
+       "title": "A fairly long session title that says what it is about 24",
+       "provider": "claude",
+       "status": "idle",
+       "checkout": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-24",
+       "updatedAt": 1798800000024
+      },
+      {
+       "id": "125",
+       "title": "A fairly long session title that says what it is about 25",
+       "provider": "claude",
+       "status": "idle",
+       "checkout": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-25",
+       "updatedAt": 1798800000025
+      },
+      {
+       "id": "126",
+       "title": "A fairly long session title that says what it is about 26",
+       "provider": "claude",
+       "status": "idle",
+       "checkout": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-26",
+       "updatedAt": 1798800000026
+      },
+      {
+       "id": "127",
+       "title": "A fairly long session title that says what it is about 27",
+       "provider": "claude",
+       "status": "idle",
+       "checkout": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-27",
+       "updatedAt": 1798800000027
+      },
+      {
+       "id": "128",
+       "title": "A fairly long session title that says what it is about 28",
+       "provider": "claude",
+       "status": "idle",
+       "checkout": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-28",
+       "updatedAt": 1798800000028
+      },
+      {
+       "id": "129",
+       "title": "A fairly long session title that says what it is about 29",
+       "provider": "claude",
+       "status": "idle",
+       "checkout": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-29",
+       "updatedAt": 1798800000029
+      },
+      {
+       "id": "130",
+       "title": "A fairly long session title that says what it is about 30",
+       "provider": "claude",
+       "status": "idle",
+       "checkout": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-30",
+       "updatedAt": 1798800000030
+      },
+      {
+       "id": "131",
+       "title": "A fairly long session title that says what it is about 31",
+       "provider": "claude",
+       "status": "idle",
+       "checkout": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-31",
+       "updatedAt": 1798800000031
+      },
+      {
+       "id": "132",
+       "title": "A fairly long session title that says what it is about 32",
+       "provider": "claude",
+       "status": "idle",
+       "checkout": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-32",
+       "updatedAt": 1798800000032
+      },
+      {
+       "id": "133",
+       "title": "A fairly long session title that says what it is about 33",
+       "provider": "claude",
+       "status": "idle",
+       "checkout": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-33",
+       "updatedAt": 1798800000033
+      },
+      {
+       "id": "134",
+       "title": "A fairly long session title that says what it is about 34",
+       "provider": "claude",
+       "status": "idle",
+       "checkout": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-34",
+       "updatedAt": 1798800000034
+      },
+      {
+       "id": "135",
+       "title": "A fairly long session title that says what it is about 35",
+       "provider": "claude",
+       "status": "idle",
+       "checkout": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-35",
+       "updatedAt": 1798800000035
+      },
+      {
+       "id": "136",
+       "title": "A fairly long session title that says what it is about 36",
+       "provider": "claude",
+       "status": "idle",
+       "checkout": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-36",
+       "updatedAt": 1798800000036
+      },
+      {
+       "id": "137",
+       "title": "A fairly long session title that says what it is about 37",
+       "provider": "claude",
+       "status": "idle",
+       "checkout": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-37",
+       "updatedAt": 1798800000037
+      },
+      {
+       "id": "138",
+       "title": "A fairly long session title that says what it is about 38",
+       "provider": "claude",
+       "status": "idle",
+       "checkout": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-38",
+       "updatedAt": 1798800000038
+      },
+      {
+       "id": "139",
+       "title": "A fairly long session title that says what it is about 39",
+       "provider": "claude",
+       "status": "idle",
+       "checkout": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-39",
+       "updatedAt": 1798800000039
+      },
+      {
+       "id": "140",
+       "title": "A fairly long session title that says what it is about 40",
+       "provider": "claude",
+       "status": "idle",
+       "checkout": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-40",
+       "updatedAt": 1798800000040
+      },
+      {
+       "id": "141",
+       "title": "A fairly long session title that says what it is about 41",
+       "provider": "claude",
+       "status": "idle",
+       "checkout": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-41",
+       "updatedAt": 1798800000041
+      },
+      {
+       "id": "142",
+       "title": "A fairly long session title that says what it is about 42",
+       "provider": "claude",
+       "status": "idle",
+       "checkout": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-42",
+       "updatedAt": 1798800000042
+      },
+      {
+       "id": "143",
+       "title": "A fairly long session title that says what it is about 43",
+       "provider": "claude",
+       "status": "idle",
+       "checkout": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-43",
+       "updatedAt": 1798800000043
+      },
+      {
+       "id": "144",
+       "title": "A fairly long session title that says what it is about 44",
+       "provider": "claude",
+       "status": "idle",
+       "checkout": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-44",
+       "updatedAt": 1798800000044
+      },
+      {
+       "id": "145",
+       "title": "A fairly long session title that says what it is about 45",
+       "provider": "claude",
+       "status": "idle",
+       "checkout": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-45",
+       "updatedAt": 1798800000045
+      },
+      {
+       "id": "146",
+       "title": "A fairly long session title that says what it is about 46",
+       "provider": "claude",
+       "status": "idle",
+       "checkout": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-46",
+       "updatedAt": 1798800000046
+      },
+      {
+       "id": "147",
+       "title": "A fairly long session title that says what it is about 47",
+       "provider": "claude",
+       "status": "idle",
+       "checkout": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-47",
+       "updatedAt": 1798800000047
+      },
+      {
+       "id": "148",
+       "title": "A fairly long session title that says what it is about 48",
+       "provider": "claude",
+       "status": "idle",
+       "checkout": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-48",
+       "updatedAt": 1798800000048
+      },
+      {
+       "id": "149",
+       "title": "A fairly long session title that says what it is about 49",
+       "provider": "claude",
+       "status": "idle",
+       "checkout": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-49",
+       "updatedAt": 1798800000049
+      },
+      {
+       "id": "150",
+       "title": "A fairly long session title that says what it is about 50",
+       "provider": "claude",
+       "status": "idle",
+       "checkout": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-50",
+       "updatedAt": 1798800000050
+      },
+      {
+       "id": "151",
+       "title": "A fairly long session title that says what it is about 51",
+       "provider": "claude",
+       "status": "idle",
+       "checkout": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-51",
+       "updatedAt": 1798800000051
+      },
+      {
+       "id": "152",
+       "title": "A fairly long session title that says what it is about 52",
+       "provider": "claude",
+       "status": "idle",
+       "checkout": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-52",
+       "updatedAt": 1798800000052
+      },
+      {
+       "id": "153",
+       "title": "A fairly long session title that says what it is about 53",
+       "provider": "claude",
+       "status": "idle",
+       "checkout": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-53",
+       "updatedAt": 1798800000053
+      },
+      {
+       "id": "154",
+       "title": "A fairly long session title that says what it is about 54",
+       "provider": "claude",
+       "status": "idle",
+       "checkout": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-54",
+       "updatedAt": 1798800000054
+      },
+      {
+       "id": "155",
+       "title": "A fairly long session title that says what it is about 55",
+       "provider": "claude",
+       "status": "idle",
+       "checkout": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-55",
+       "updatedAt": 1798800000055
+      },
+      {
+       "id": "156",
+       "title": "A fairly long session title that says what it is about 56",
+       "provider": "claude",
+       "status": "idle",
+       "checkout": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-56",
+       "updatedAt": 1798800000056
+      },
+      {
+       "id": "157",
+       "title": "A fairly long session title that says what it is about 57",
+       "provider": "claude",
+       "status": "idle",
+       "checkout": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-57",
+       "updatedAt": 1798800000057
+      },
+      {
+       "id": "158",
+       "title": "A fairly long session title that says what it is about 58",
+       "provider": "claude",
+       "status": "idle",
+       "checkout": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-58",
+       "updatedAt": 1798800000058
+      },
+      {
+       "id": "159",
+       "title": "A fairly long session title that says what it is about 59",
+       "provider": "claude",
+       "status": "idle",
+       "checkout": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-59",
+       "updatedAt": 1798800000059
+      }
+     ]
+    },
+    "workspace.worktrees": {
+     "worktrees": [
+      {
+       "path": "/tmp/demo",
+       "branch": "master",
+       "main": true
+      },
+      {
+       "path": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-0",
+       "branch": "imacross/a-long-worktree-folder-name-made-from-the-first-prompt-0",
+       "main": false
+      },
+      {
+       "path": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-1",
+       "branch": "imacross/a-long-worktree-folder-name-made-from-the-first-prompt-1",
+       "main": false
+      },
+      {
+       "path": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-2",
+       "branch": "imacross/a-long-worktree-folder-name-made-from-the-first-prompt-2",
+       "main": false
+      },
+      {
+       "path": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-3",
+       "branch": "imacross/a-long-worktree-folder-name-made-from-the-first-prompt-3",
+       "main": false
+      },
+      {
+       "path": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-4",
+       "branch": "imacross/a-long-worktree-folder-name-made-from-the-first-prompt-4",
+       "main": false
+      },
+      {
+       "path": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-5",
+       "branch": "imacross/a-long-worktree-folder-name-made-from-the-first-prompt-5",
+       "main": false
+      },
+      {
+       "path": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-6",
+       "branch": "imacross/a-long-worktree-folder-name-made-from-the-first-prompt-6",
+       "main": false
+      },
+      {
+       "path": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-7",
+       "branch": "imacross/a-long-worktree-folder-name-made-from-the-first-prompt-7",
+       "main": false
+      },
+      {
+       "path": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-8",
+       "branch": "imacross/a-long-worktree-folder-name-made-from-the-first-prompt-8",
+       "main": false
+      },
+      {
+       "path": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-9",
+       "branch": "imacross/a-long-worktree-folder-name-made-from-the-first-prompt-9",
+       "main": false
+      },
+      {
+       "path": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-10",
+       "branch": "imacross/a-long-worktree-folder-name-made-from-the-first-prompt-10",
+       "main": false
+      },
+      {
+       "path": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-11",
+       "branch": "imacross/a-long-worktree-folder-name-made-from-the-first-prompt-11",
+       "main": false
+      },
+      {
+       "path": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-12",
+       "branch": "imacross/a-long-worktree-folder-name-made-from-the-first-prompt-12",
+       "main": false
+      },
+      {
+       "path": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-13",
+       "branch": "imacross/a-long-worktree-folder-name-made-from-the-first-prompt-13",
+       "main": false
+      },
+      {
+       "path": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-14",
+       "branch": "imacross/a-long-worktree-folder-name-made-from-the-first-prompt-14",
+       "main": false
+      },
+      {
+       "path": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-15",
+       "branch": "imacross/a-long-worktree-folder-name-made-from-the-first-prompt-15",
+       "main": false
+      },
+      {
+       "path": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-16",
+       "branch": "imacross/a-long-worktree-folder-name-made-from-the-first-prompt-16",
+       "main": false
+      },
+      {
+       "path": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-17",
+       "branch": "imacross/a-long-worktree-folder-name-made-from-the-first-prompt-17",
+       "main": false
+      },
+      {
+       "path": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-18",
+       "branch": "imacross/a-long-worktree-folder-name-made-from-the-first-prompt-18",
+       "main": false
+      },
+      {
+       "path": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-19",
+       "branch": "imacross/a-long-worktree-folder-name-made-from-the-first-prompt-19",
+       "main": false
+      },
+      {
+       "path": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-20",
+       "branch": "imacross/a-long-worktree-folder-name-made-from-the-first-prompt-20",
+       "main": false
+      },
+      {
+       "path": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-21",
+       "branch": "imacross/a-long-worktree-folder-name-made-from-the-first-prompt-21",
+       "main": false
+      },
+      {
+       "path": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-22",
+       "branch": "imacross/a-long-worktree-folder-name-made-from-the-first-prompt-22",
+       "main": false
+      },
+      {
+       "path": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-23",
+       "branch": "imacross/a-long-worktree-folder-name-made-from-the-first-prompt-23",
+       "main": false
+      },
+      {
+       "path": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-24",
+       "branch": "imacross/a-long-worktree-folder-name-made-from-the-first-prompt-24",
+       "main": false
+      },
+      {
+       "path": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-25",
+       "branch": "imacross/a-long-worktree-folder-name-made-from-the-first-prompt-25",
+       "main": false
+      },
+      {
+       "path": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-26",
+       "branch": "imacross/a-long-worktree-folder-name-made-from-the-first-prompt-26",
+       "main": false
+      },
+      {
+       "path": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-27",
+       "branch": "imacross/a-long-worktree-folder-name-made-from-the-first-prompt-27",
+       "main": false
+      },
+      {
+       "path": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-28",
+       "branch": "imacross/a-long-worktree-folder-name-made-from-the-first-prompt-28",
+       "main": false
+      },
+      {
+       "path": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-29",
+       "branch": "imacross/a-long-worktree-folder-name-made-from-the-first-prompt-29",
+       "main": false
+      },
+      {
+       "path": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-30",
+       "branch": "imacross/a-long-worktree-folder-name-made-from-the-first-prompt-30",
+       "main": false
+      },
+      {
+       "path": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-31",
+       "branch": "imacross/a-long-worktree-folder-name-made-from-the-first-prompt-31",
+       "main": false
+      },
+      {
+       "path": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-32",
+       "branch": "imacross/a-long-worktree-folder-name-made-from-the-first-prompt-32",
+       "main": false
+      },
+      {
+       "path": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-33",
+       "branch": "imacross/a-long-worktree-folder-name-made-from-the-first-prompt-33",
+       "main": false
+      },
+      {
+       "path": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-34",
+       "branch": "imacross/a-long-worktree-folder-name-made-from-the-first-prompt-34",
+       "main": false
+      },
+      {
+       "path": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-35",
+       "branch": "imacross/a-long-worktree-folder-name-made-from-the-first-prompt-35",
+       "main": false
+      },
+      {
+       "path": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-36",
+       "branch": "imacross/a-long-worktree-folder-name-made-from-the-first-prompt-36",
+       "main": false
+      },
+      {
+       "path": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-37",
+       "branch": "imacross/a-long-worktree-folder-name-made-from-the-first-prompt-37",
+       "main": false
+      },
+      {
+       "path": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-38",
+       "branch": "imacross/a-long-worktree-folder-name-made-from-the-first-prompt-38",
+       "main": false
+      },
+      {
+       "path": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-39",
+       "branch": "imacross/a-long-worktree-folder-name-made-from-the-first-prompt-39",
+       "main": false
+      },
+      {
+       "path": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-40",
+       "branch": "imacross/a-long-worktree-folder-name-made-from-the-first-prompt-40",
+       "main": false
+      },
+      {
+       "path": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-41",
+       "branch": "imacross/a-long-worktree-folder-name-made-from-the-first-prompt-41",
+       "main": false
+      },
+      {
+       "path": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-42",
+       "branch": "imacross/a-long-worktree-folder-name-made-from-the-first-prompt-42",
+       "main": false
+      },
+      {
+       "path": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-43",
+       "branch": "imacross/a-long-worktree-folder-name-made-from-the-first-prompt-43",
+       "main": false
+      },
+      {
+       "path": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-44",
+       "branch": "imacross/a-long-worktree-folder-name-made-from-the-first-prompt-44",
+       "main": false
+      },
+      {
+       "path": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-45",
+       "branch": "imacross/a-long-worktree-folder-name-made-from-the-first-prompt-45",
+       "main": false
+      },
+      {
+       "path": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-46",
+       "branch": "imacross/a-long-worktree-folder-name-made-from-the-first-prompt-46",
+       "main": false
+      },
+      {
+       "path": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-47",
+       "branch": "imacross/a-long-worktree-folder-name-made-from-the-first-prompt-47",
+       "main": false
+      },
+      {
+       "path": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-48",
+       "branch": "imacross/a-long-worktree-folder-name-made-from-the-first-prompt-48",
+       "main": false
+      },
+      {
+       "path": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-49",
+       "branch": "imacross/a-long-worktree-folder-name-made-from-the-first-prompt-49",
+       "main": false
+      },
+      {
+       "path": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-50",
+       "branch": "imacross/a-long-worktree-folder-name-made-from-the-first-prompt-50",
+       "main": false
+      },
+      {
+       "path": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-51",
+       "branch": "imacross/a-long-worktree-folder-name-made-from-the-first-prompt-51",
+       "main": false
+      },
+      {
+       "path": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-52",
+       "branch": "imacross/a-long-worktree-folder-name-made-from-the-first-prompt-52",
+       "main": false
+      },
+      {
+       "path": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-53",
+       "branch": "imacross/a-long-worktree-folder-name-made-from-the-first-prompt-53",
+       "main": false
+      },
+      {
+       "path": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-54",
+       "branch": "imacross/a-long-worktree-folder-name-made-from-the-first-prompt-54",
+       "main": false
+      },
+      {
+       "path": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-55",
+       "branch": "imacross/a-long-worktree-folder-name-made-from-the-first-prompt-55",
+       "main": false
+      },
+      {
+       "path": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-56",
+       "branch": "imacross/a-long-worktree-folder-name-made-from-the-first-prompt-56",
+       "main": false
+      },
+      {
+       "path": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-57",
+       "branch": "imacross/a-long-worktree-folder-name-made-from-the-first-prompt-57",
+       "main": false
+      },
+      {
+       "path": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-58",
+       "branch": "imacross/a-long-worktree-folder-name-made-from-the-first-prompt-58",
+       "main": false
+      },
+      {
+       "path": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-59",
+       "branch": "imacross/a-long-worktree-folder-name-made-from-the-first-prompt-59",
+       "main": false
+      }
+     ]
+    },
+    "agents.transcript": {
+     "session": "1",
+     "messages": [
+      {
+       "index": 0,
+       "role": "user",
+       "text": "Fix the login redirect"
+      },
+      {
+       "index": 1,
+       "role": "assistant",
+       "text": "Done, tests pass."
+      }
+     ]
+    },
+    "agents.ask": {
+     "text": "needs_you\nA long and detailed sentence. A long and detailed sentence. A long and detailed sentence. A long and detailed sentence. A long and detailed sentence. A long and detailed sentence. A long and detailed sentence. A long and detailed sentence. A long and detailed sentence. A long and detailed sentence. A long and detailed sentence. A long and detailed sentence. A long and detailed sentence. A long and detailed sentence. A long and detailed sentence. A long and detailed sentence. A long and detailed sentence. A long and detailed sentence. A long and detailed sentence. A long and detailed sentence. ",
+     "provider": "claude"
+    },
+    "agents.archive": {},
+    "agents.focus": {},
+    "workspace.removeWorktree": {},
+    "project.list": {
+     "projects": [
+      {
+       "id": "/tmp/demo",
+       "name": "demo",
+       "root": "/tmp/demo",
+       "checkouts": []
+      },
+      {
+       "id": "/tmp/other",
+       "name": "other",
+       "root": "/tmp/other",
+       "checkouts": []
+      }
+     ]
+    }
+   },
+   "events": [
+    {
+     "cb": "root/head/tools/project:onChange",
+     "args": [
+      "/tmp/demo"
+     ],
+     "edit": true
+    },
+    {
+     "cb": "root/pager/next:onPress",
+     "args": []
+    },
+    {
+     "cb": "root/pager/next:onPress",
+     "args": []
+    },
+    {
+     "cb": "root/pager/next:onPress",
+     "args": []
+    },
+    {
+     "cb": "root/pager/next:onPress",
+     "args": []
+    }
+   ]
+  },
+  {
+   "name": "sixty sessions, widest text",
+   "settleMs": 2500,
+   "answers": {
+    "agents.sessions": {
+     "sessions": [
+      {
+       "id": "100",
+       "title": "\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c",
+       "provider": "claude",
+       "status": "idle",
+       "checkout": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-0",
+       "updatedAt": 1798800000000
+      },
+      {
+       "id": "101",
+       "title": "\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c",
+       "provider": "claude",
+       "status": "idle",
+       "checkout": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-1",
+       "updatedAt": 1798800000001
+      },
+      {
+       "id": "102",
+       "title": "\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c",
+       "provider": "claude",
+       "status": "idle",
+       "checkout": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-2",
+       "updatedAt": 1798800000002
+      },
+      {
+       "id": "103",
+       "title": "\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c",
+       "provider": "claude",
+       "status": "idle",
+       "checkout": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-3",
+       "updatedAt": 1798800000003
+      },
+      {
+       "id": "104",
+       "title": "\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c",
+       "provider": "claude",
+       "status": "idle",
+       "checkout": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-4",
+       "updatedAt": 1798800000004
+      },
+      {
+       "id": "105",
+       "title": "\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c",
+       "provider": "claude",
+       "status": "idle",
+       "checkout": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-5",
+       "updatedAt": 1798800000005
+      },
+      {
+       "id": "106",
+       "title": "\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c",
+       "provider": "claude",
+       "status": "idle",
+       "checkout": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-6",
+       "updatedAt": 1798800000006
+      },
+      {
+       "id": "107",
+       "title": "\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c",
+       "provider": "claude",
+       "status": "idle",
+       "checkout": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-7",
+       "updatedAt": 1798800000007
+      },
+      {
+       "id": "108",
+       "title": "\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c",
+       "provider": "claude",
+       "status": "idle",
+       "checkout": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-8",
+       "updatedAt": 1798800000008
+      },
+      {
+       "id": "109",
+       "title": "\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c",
+       "provider": "claude",
+       "status": "idle",
+       "checkout": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-9",
+       "updatedAt": 1798800000009
+      },
+      {
+       "id": "110",
+       "title": "\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c",
+       "provider": "claude",
+       "status": "idle",
+       "checkout": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-10",
+       "updatedAt": 1798800000010
+      },
+      {
+       "id": "111",
+       "title": "\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c",
+       "provider": "claude",
+       "status": "idle",
+       "checkout": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-11",
+       "updatedAt": 1798800000011
+      },
+      {
+       "id": "112",
+       "title": "\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c",
+       "provider": "claude",
+       "status": "idle",
+       "checkout": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-12",
+       "updatedAt": 1798800000012
+      },
+      {
+       "id": "113",
+       "title": "\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c",
+       "provider": "claude",
+       "status": "idle",
+       "checkout": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-13",
+       "updatedAt": 1798800000013
+      },
+      {
+       "id": "114",
+       "title": "\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c",
+       "provider": "claude",
+       "status": "idle",
+       "checkout": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-14",
+       "updatedAt": 1798800000014
+      },
+      {
+       "id": "115",
+       "title": "\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c",
+       "provider": "claude",
+       "status": "idle",
+       "checkout": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-15",
+       "updatedAt": 1798800000015
+      },
+      {
+       "id": "116",
+       "title": "\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c",
+       "provider": "claude",
+       "status": "idle",
+       "checkout": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-16",
+       "updatedAt": 1798800000016
+      },
+      {
+       "id": "117",
+       "title": "\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c",
+       "provider": "claude",
+       "status": "idle",
+       "checkout": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-17",
+       "updatedAt": 1798800000017
+      },
+      {
+       "id": "118",
+       "title": "\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c",
+       "provider": "claude",
+       "status": "idle",
+       "checkout": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-18",
+       "updatedAt": 1798800000018
+      },
+      {
+       "id": "119",
+       "title": "\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c",
+       "provider": "claude",
+       "status": "idle",
+       "checkout": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-19",
+       "updatedAt": 1798800000019
+      },
+      {
+       "id": "120",
+       "title": "\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c",
+       "provider": "claude",
+       "status": "idle",
+       "checkout": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-20",
+       "updatedAt": 1798800000020
+      },
+      {
+       "id": "121",
+       "title": "\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c",
+       "provider": "claude",
+       "status": "idle",
+       "checkout": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-21",
+       "updatedAt": 1798800000021
+      },
+      {
+       "id": "122",
+       "title": "\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c",
+       "provider": "claude",
+       "status": "idle",
+       "checkout": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-22",
+       "updatedAt": 1798800000022
+      },
+      {
+       "id": "123",
+       "title": "\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c",
+       "provider": "claude",
+       "status": "idle",
+       "checkout": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-23",
+       "updatedAt": 1798800000023
+      },
+      {
+       "id": "124",
+       "title": "\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c",
+       "provider": "claude",
+       "status": "idle",
+       "checkout": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-24",
+       "updatedAt": 1798800000024
+      },
+      {
+       "id": "125",
+       "title": "\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c",
+       "provider": "claude",
+       "status": "idle",
+       "checkout": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-25",
+       "updatedAt": 1798800000025
+      },
+      {
+       "id": "126",
+       "title": "\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c",
+       "provider": "claude",
+       "status": "idle",
+       "checkout": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-26",
+       "updatedAt": 1798800000026
+      },
+      {
+       "id": "127",
+       "title": "\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c",
+       "provider": "claude",
+       "status": "idle",
+       "checkout": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-27",
+       "updatedAt": 1798800000027
+      },
+      {
+       "id": "128",
+       "title": "\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c",
+       "provider": "claude",
+       "status": "idle",
+       "checkout": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-28",
+       "updatedAt": 1798800000028
+      },
+      {
+       "id": "129",
+       "title": "\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c",
+       "provider": "claude",
+       "status": "idle",
+       "checkout": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-29",
+       "updatedAt": 1798800000029
+      },
+      {
+       "id": "130",
+       "title": "\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c",
+       "provider": "claude",
+       "status": "idle",
+       "checkout": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-30",
+       "updatedAt": 1798800000030
+      },
+      {
+       "id": "131",
+       "title": "\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c",
+       "provider": "claude",
+       "status": "idle",
+       "checkout": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-31",
+       "updatedAt": 1798800000031
+      },
+      {
+       "id": "132",
+       "title": "\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c",
+       "provider": "claude",
+       "status": "idle",
+       "checkout": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-32",
+       "updatedAt": 1798800000032
+      },
+      {
+       "id": "133",
+       "title": "\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c",
+       "provider": "claude",
+       "status": "idle",
+       "checkout": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-33",
+       "updatedAt": 1798800000033
+      },
+      {
+       "id": "134",
+       "title": "\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c",
+       "provider": "claude",
+       "status": "idle",
+       "checkout": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-34",
+       "updatedAt": 1798800000034
+      },
+      {
+       "id": "135",
+       "title": "\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c",
+       "provider": "claude",
+       "status": "idle",
+       "checkout": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-35",
+       "updatedAt": 1798800000035
+      },
+      {
+       "id": "136",
+       "title": "\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c",
+       "provider": "claude",
+       "status": "idle",
+       "checkout": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-36",
+       "updatedAt": 1798800000036
+      },
+      {
+       "id": "137",
+       "title": "\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c",
+       "provider": "claude",
+       "status": "idle",
+       "checkout": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-37",
+       "updatedAt": 1798800000037
+      },
+      {
+       "id": "138",
+       "title": "\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c",
+       "provider": "claude",
+       "status": "idle",
+       "checkout": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-38",
+       "updatedAt": 1798800000038
+      },
+      {
+       "id": "139",
+       "title": "\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c",
+       "provider": "claude",
+       "status": "idle",
+       "checkout": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-39",
+       "updatedAt": 1798800000039
+      },
+      {
+       "id": "140",
+       "title": "\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c",
+       "provider": "claude",
+       "status": "idle",
+       "checkout": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-40",
+       "updatedAt": 1798800000040
+      },
+      {
+       "id": "141",
+       "title": "\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c",
+       "provider": "claude",
+       "status": "idle",
+       "checkout": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-41",
+       "updatedAt": 1798800000041
+      },
+      {
+       "id": "142",
+       "title": "\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c",
+       "provider": "claude",
+       "status": "idle",
+       "checkout": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-42",
+       "updatedAt": 1798800000042
+      },
+      {
+       "id": "143",
+       "title": "\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c",
+       "provider": "claude",
+       "status": "idle",
+       "checkout": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-43",
+       "updatedAt": 1798800000043
+      },
+      {
+       "id": "144",
+       "title": "\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c",
+       "provider": "claude",
+       "status": "idle",
+       "checkout": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-44",
+       "updatedAt": 1798800000044
+      },
+      {
+       "id": "145",
+       "title": "\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c",
+       "provider": "claude",
+       "status": "idle",
+       "checkout": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-45",
+       "updatedAt": 1798800000045
+      },
+      {
+       "id": "146",
+       "title": "\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c",
+       "provider": "claude",
+       "status": "idle",
+       "checkout": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-46",
+       "updatedAt": 1798800000046
+      },
+      {
+       "id": "147",
+       "title": "\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c",
+       "provider": "claude",
+       "status": "idle",
+       "checkout": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-47",
+       "updatedAt": 1798800000047
+      },
+      {
+       "id": "148",
+       "title": "\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c",
+       "provider": "claude",
+       "status": "idle",
+       "checkout": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-48",
+       "updatedAt": 1798800000048
+      },
+      {
+       "id": "149",
+       "title": "\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c",
+       "provider": "claude",
+       "status": "idle",
+       "checkout": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-49",
+       "updatedAt": 1798800000049
+      },
+      {
+       "id": "150",
+       "title": "\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c",
+       "provider": "claude",
+       "status": "idle",
+       "checkout": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-50",
+       "updatedAt": 1798800000050
+      },
+      {
+       "id": "151",
+       "title": "\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c",
+       "provider": "claude",
+       "status": "idle",
+       "checkout": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-51",
+       "updatedAt": 1798800000051
+      },
+      {
+       "id": "152",
+       "title": "\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c",
+       "provider": "claude",
+       "status": "idle",
+       "checkout": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-52",
+       "updatedAt": 1798800000052
+      },
+      {
+       "id": "153",
+       "title": "\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c",
+       "provider": "claude",
+       "status": "idle",
+       "checkout": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-53",
+       "updatedAt": 1798800000053
+      },
+      {
+       "id": "154",
+       "title": "\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c",
+       "provider": "claude",
+       "status": "idle",
+       "checkout": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-54",
+       "updatedAt": 1798800000054
+      },
+      {
+       "id": "155",
+       "title": "\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c",
+       "provider": "claude",
+       "status": "idle",
+       "checkout": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-55",
+       "updatedAt": 1798800000055
+      },
+      {
+       "id": "156",
+       "title": "\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c",
+       "provider": "claude",
+       "status": "idle",
+       "checkout": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-56",
+       "updatedAt": 1798800000056
+      },
+      {
+       "id": "157",
+       "title": "\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c",
+       "provider": "claude",
+       "status": "idle",
+       "checkout": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-57",
+       "updatedAt": 1798800000057
+      },
+      {
+       "id": "158",
+       "title": "\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c",
+       "provider": "claude",
+       "status": "idle",
+       "checkout": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-58",
+       "updatedAt": 1798800000058
+      },
+      {
+       "id": "159",
+       "title": "\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c",
+       "provider": "claude",
+       "status": "idle",
+       "checkout": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-59",
+       "updatedAt": 1798800000059
+      }
+     ]
+    },
+    "workspace.worktrees": {
+     "worktrees": [
+      {
+       "path": "/tmp/demo",
+       "branch": "master",
+       "main": true
+      },
+      {
+       "path": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-0",
+       "branch": "imacross/a-long-worktree-folder-name-made-from-the-first-prompt-0",
+       "main": false
+      },
+      {
+       "path": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-1",
+       "branch": "imacross/a-long-worktree-folder-name-made-from-the-first-prompt-1",
+       "main": false
+      },
+      {
+       "path": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-2",
+       "branch": "imacross/a-long-worktree-folder-name-made-from-the-first-prompt-2",
+       "main": false
+      },
+      {
+       "path": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-3",
+       "branch": "imacross/a-long-worktree-folder-name-made-from-the-first-prompt-3",
+       "main": false
+      },
+      {
+       "path": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-4",
+       "branch": "imacross/a-long-worktree-folder-name-made-from-the-first-prompt-4",
+       "main": false
+      },
+      {
+       "path": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-5",
+       "branch": "imacross/a-long-worktree-folder-name-made-from-the-first-prompt-5",
+       "main": false
+      },
+      {
+       "path": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-6",
+       "branch": "imacross/a-long-worktree-folder-name-made-from-the-first-prompt-6",
+       "main": false
+      },
+      {
+       "path": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-7",
+       "branch": "imacross/a-long-worktree-folder-name-made-from-the-first-prompt-7",
+       "main": false
+      },
+      {
+       "path": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-8",
+       "branch": "imacross/a-long-worktree-folder-name-made-from-the-first-prompt-8",
+       "main": false
+      },
+      {
+       "path": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-9",
+       "branch": "imacross/a-long-worktree-folder-name-made-from-the-first-prompt-9",
+       "main": false
+      },
+      {
+       "path": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-10",
+       "branch": "imacross/a-long-worktree-folder-name-made-from-the-first-prompt-10",
+       "main": false
+      },
+      {
+       "path": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-11",
+       "branch": "imacross/a-long-worktree-folder-name-made-from-the-first-prompt-11",
+       "main": false
+      },
+      {
+       "path": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-12",
+       "branch": "imacross/a-long-worktree-folder-name-made-from-the-first-prompt-12",
+       "main": false
+      },
+      {
+       "path": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-13",
+       "branch": "imacross/a-long-worktree-folder-name-made-from-the-first-prompt-13",
+       "main": false
+      },
+      {
+       "path": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-14",
+       "branch": "imacross/a-long-worktree-folder-name-made-from-the-first-prompt-14",
+       "main": false
+      },
+      {
+       "path": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-15",
+       "branch": "imacross/a-long-worktree-folder-name-made-from-the-first-prompt-15",
+       "main": false
+      },
+      {
+       "path": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-16",
+       "branch": "imacross/a-long-worktree-folder-name-made-from-the-first-prompt-16",
+       "main": false
+      },
+      {
+       "path": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-17",
+       "branch": "imacross/a-long-worktree-folder-name-made-from-the-first-prompt-17",
+       "main": false
+      },
+      {
+       "path": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-18",
+       "branch": "imacross/a-long-worktree-folder-name-made-from-the-first-prompt-18",
+       "main": false
+      },
+      {
+       "path": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-19",
+       "branch": "imacross/a-long-worktree-folder-name-made-from-the-first-prompt-19",
+       "main": false
+      },
+      {
+       "path": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-20",
+       "branch": "imacross/a-long-worktree-folder-name-made-from-the-first-prompt-20",
+       "main": false
+      },
+      {
+       "path": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-21",
+       "branch": "imacross/a-long-worktree-folder-name-made-from-the-first-prompt-21",
+       "main": false
+      },
+      {
+       "path": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-22",
+       "branch": "imacross/a-long-worktree-folder-name-made-from-the-first-prompt-22",
+       "main": false
+      },
+      {
+       "path": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-23",
+       "branch": "imacross/a-long-worktree-folder-name-made-from-the-first-prompt-23",
+       "main": false
+      },
+      {
+       "path": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-24",
+       "branch": "imacross/a-long-worktree-folder-name-made-from-the-first-prompt-24",
+       "main": false
+      },
+      {
+       "path": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-25",
+       "branch": "imacross/a-long-worktree-folder-name-made-from-the-first-prompt-25",
+       "main": false
+      },
+      {
+       "path": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-26",
+       "branch": "imacross/a-long-worktree-folder-name-made-from-the-first-prompt-26",
+       "main": false
+      },
+      {
+       "path": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-27",
+       "branch": "imacross/a-long-worktree-folder-name-made-from-the-first-prompt-27",
+       "main": false
+      },
+      {
+       "path": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-28",
+       "branch": "imacross/a-long-worktree-folder-name-made-from-the-first-prompt-28",
+       "main": false
+      },
+      {
+       "path": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-29",
+       "branch": "imacross/a-long-worktree-folder-name-made-from-the-first-prompt-29",
+       "main": false
+      },
+      {
+       "path": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-30",
+       "branch": "imacross/a-long-worktree-folder-name-made-from-the-first-prompt-30",
+       "main": false
+      },
+      {
+       "path": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-31",
+       "branch": "imacross/a-long-worktree-folder-name-made-from-the-first-prompt-31",
+       "main": false
+      },
+      {
+       "path": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-32",
+       "branch": "imacross/a-long-worktree-folder-name-made-from-the-first-prompt-32",
+       "main": false
+      },
+      {
+       "path": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-33",
+       "branch": "imacross/a-long-worktree-folder-name-made-from-the-first-prompt-33",
+       "main": false
+      },
+      {
+       "path": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-34",
+       "branch": "imacross/a-long-worktree-folder-name-made-from-the-first-prompt-34",
+       "main": false
+      },
+      {
+       "path": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-35",
+       "branch": "imacross/a-long-worktree-folder-name-made-from-the-first-prompt-35",
+       "main": false
+      },
+      {
+       "path": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-36",
+       "branch": "imacross/a-long-worktree-folder-name-made-from-the-first-prompt-36",
+       "main": false
+      },
+      {
+       "path": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-37",
+       "branch": "imacross/a-long-worktree-folder-name-made-from-the-first-prompt-37",
+       "main": false
+      },
+      {
+       "path": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-38",
+       "branch": "imacross/a-long-worktree-folder-name-made-from-the-first-prompt-38",
+       "main": false
+      },
+      {
+       "path": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-39",
+       "branch": "imacross/a-long-worktree-folder-name-made-from-the-first-prompt-39",
+       "main": false
+      },
+      {
+       "path": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-40",
+       "branch": "imacross/a-long-worktree-folder-name-made-from-the-first-prompt-40",
+       "main": false
+      },
+      {
+       "path": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-41",
+       "branch": "imacross/a-long-worktree-folder-name-made-from-the-first-prompt-41",
+       "main": false
+      },
+      {
+       "path": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-42",
+       "branch": "imacross/a-long-worktree-folder-name-made-from-the-first-prompt-42",
+       "main": false
+      },
+      {
+       "path": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-43",
+       "branch": "imacross/a-long-worktree-folder-name-made-from-the-first-prompt-43",
+       "main": false
+      },
+      {
+       "path": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-44",
+       "branch": "imacross/a-long-worktree-folder-name-made-from-the-first-prompt-44",
+       "main": false
+      },
+      {
+       "path": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-45",
+       "branch": "imacross/a-long-worktree-folder-name-made-from-the-first-prompt-45",
+       "main": false
+      },
+      {
+       "path": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-46",
+       "branch": "imacross/a-long-worktree-folder-name-made-from-the-first-prompt-46",
+       "main": false
+      },
+      {
+       "path": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-47",
+       "branch": "imacross/a-long-worktree-folder-name-made-from-the-first-prompt-47",
+       "main": false
+      },
+      {
+       "path": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-48",
+       "branch": "imacross/a-long-worktree-folder-name-made-from-the-first-prompt-48",
+       "main": false
+      },
+      {
+       "path": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-49",
+       "branch": "imacross/a-long-worktree-folder-name-made-from-the-first-prompt-49",
+       "main": false
+      },
+      {
+       "path": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-50",
+       "branch": "imacross/a-long-worktree-folder-name-made-from-the-first-prompt-50",
+       "main": false
+      },
+      {
+       "path": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-51",
+       "branch": "imacross/a-long-worktree-folder-name-made-from-the-first-prompt-51",
+       "main": false
+      },
+      {
+       "path": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-52",
+       "branch": "imacross/a-long-worktree-folder-name-made-from-the-first-prompt-52",
+       "main": false
+      },
+      {
+       "path": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-53",
+       "branch": "imacross/a-long-worktree-folder-name-made-from-the-first-prompt-53",
+       "main": false
+      },
+      {
+       "path": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-54",
+       "branch": "imacross/a-long-worktree-folder-name-made-from-the-first-prompt-54",
+       "main": false
+      },
+      {
+       "path": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-55",
+       "branch": "imacross/a-long-worktree-folder-name-made-from-the-first-prompt-55",
+       "main": false
+      },
+      {
+       "path": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-56",
+       "branch": "imacross/a-long-worktree-folder-name-made-from-the-first-prompt-56",
+       "main": false
+      },
+      {
+       "path": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-57",
+       "branch": "imacross/a-long-worktree-folder-name-made-from-the-first-prompt-57",
+       "main": false
+      },
+      {
+       "path": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-58",
+       "branch": "imacross/a-long-worktree-folder-name-made-from-the-first-prompt-58",
+       "main": false
+      },
+      {
+       "path": "/tmp/trees/a-long-worktree-folder-name-made-from-the-first-prompt-59",
+       "branch": "imacross/a-long-worktree-folder-name-made-from-the-first-prompt-59",
+       "main": false
+      }
+     ]
+    },
+    "agents.transcript": {
+     "session": "1",
+     "messages": [
+      {
+       "index": 0,
+       "role": "user",
+       "text": "Fix the login redirect"
+      },
+      {
+       "index": 1,
+       "role": "assistant",
+       "text": "Done, tests pass."
+      }
+     ]
+    },
+    "agents.ask": {
+     "text": "needs_you\n\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c\u754c"
+    },
+    "agents.archive": {},
+    "agents.focus": {},
+    "workspace.removeWorktree": {},
+    "project.list": {
+     "projects": [
+      {
+       "id": "/tmp/demo",
+       "name": "demo",
+       "root": "/tmp/demo",
+       "checkouts": []
+      },
+      {
+       "id": "/tmp/other",
+       "name": "other",
+       "root": "/tmp/other",
+       "checkouts": []
+      }
+     ]
+    }
+   },
+   "events": [
+    {
+     "cb": "root/head/tools/project:onChange",
+     "args": [
+      "/tmp/demo"
+     ],
+     "edit": true
+    }
+   ]
+  },
+  {
+   "name": "empty ones hidden",
+   "settleMs": 600,
+   "answers": {
+    "agents.sessions": {
+     "sessions": [
+      {
+       "id": "91",
+       "title": "Fix login",
+       "provider": "claude",
+       "status": "idle",
+       "checkout": "/tmp/demo",
+       "updatedAt": 1798800000000
+      },
+      {
+       "id": "92",
+       "title": "Add search",
+       "provider": "codex",
+       "status": "running",
+       "checkout": "/tmp/trees/search",
+       "updatedAt": 1798800100000
+      },
+      {
+       "id": "93",
+       "title": "Old work",
+       "provider": "claude",
+       "status": "archived",
+       "checkout": "/tmp/demo",
+       "updatedAt": 1
+      },
+      {
+       "id": "94",
+       "title": "Docs",
+       "provider": "claude",
+       "status": "idle",
+       "checkout": "/tmp/trees/docs",
+       "updatedAt": 1798800000500
+      },
+      {
+       "id": "95",
+       "title": "Shared A",
+       "provider": "claude",
+       "status": "idle",
+       "checkout": "/tmp/trees/shared",
+       "updatedAt": 1798800000400
+      },
+      {
+       "id": "96",
+       "title": "Shared B",
+       "provider": "claude",
+       "status": "idle",
+       "checkout": "/tmp/trees/shared",
+       "updatedAt": 1798800000300
+      }
+     ]
+    },
+    "workspace.worktrees": {
+     "worktrees": [
+      {
+       "path": "/tmp/demo",
+       "branch": "master",
+       "main": true
+      },
+      {
+       "path": "/tmp/trees/search",
+       "branch": "feature/search",
+       "main": false
+      },
+      {
+       "path": "/tmp/trees/docs",
+       "branch": "feature/docs",
+       "main": false
+      },
+      {
+       "path": "/tmp/trees/shared",
+       "branch": "feature/shared",
+       "main": false
+      }
+     ]
+    },
+    "agents.transcript": {
+     "session": "1",
+     "messages": []
+    },
+    "agents.ask": {
+     "text": "can_close\nFixes the login redirect. Finished, tests pass.",
+     "provider": "claude"
+    },
+    "agents.archive": {},
+    "agents.focus": {},
+    "workspace.removeWorktree": {},
+    "project.list": {
+     "projects": [
+      {
+       "id": "/tmp/demo",
+       "name": "demo",
+       "root": "/tmp/demo",
+       "checkouts": []
+      },
+      {
+       "id": "/tmp/other",
+       "name": "other",
+       "root": "/tmp/other",
+       "checkouts": []
+      }
+     ]
+    }
+   },
+   "events": [
+    {
+     "cb": "root/head/tools/project:onChange",
+     "args": [
+      "/tmp/demo"
+     ],
+     "edit": true
+    }
+   ]
+  }
+ ]
+}

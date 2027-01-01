@@ -1,0 +1,115 @@
+{
+  "manifestVersion": 1,
+  "id": "so-many-sessions",
+  "name": "So Many Sessions",
+  "version": "1.0.0",
+  "description": "Lists a project's open agent sessions on one screen, says what each is about and whether you can close it, and lets you archive them one by one, with their worktrees if you want.",
+  "author": {
+    "name": "SOCode",
+    "url": "https://socode.dev"
+  },
+  "license": "Apache-2.0",
+  "repository": "https://github.com/socodehq/official-plugins/tree/main/plugins/so-many-sessions",
+  "icon": "images/icon.svg",
+  "screenshots": [
+    {
+      "path": "images/sessions.jpg",
+      "alt": "Eight sessions as cards, each with a tag, a title, a branch and a short summary",
+      "caption": "Every open session of a project on one screen: what it is about, and where it stands."
+    },
+    {
+      "path": "images/archive.jpg",
+      "alt": "The Needs you filter with a card asking whether to delete its worktree too",
+      "caption": "Filter by tag, and choose what happens to the worktree when you archive."
+    },
+    {
+      "path": "images/light.jpg",
+      "alt": "The session cards in the light theme",
+      "caption": "The cards follow your theme."
+    }
+  ],
+  "keywords": [
+    "sessions",
+    "summary",
+    "archive",
+    "worktrees",
+    "cleanup"
+  ],
+  "categories": [
+    "agents"
+  ],
+  "engines": {
+    "socode": ">=0.1.22"
+  },
+  "execution": "script",
+  "pluginApi": 1,
+  "main": "main.js",
+  "contributes": {
+    "panels": [
+      {
+        "id": "sessions",
+        "title": "So Many Sessions",
+        "icon": "inbox",
+        "area": "tab"
+      }
+    ],
+    "events": [
+      {
+        "on": "agent.statusChanged"
+      },
+      {
+        "on": "workspace.changed"
+      }
+    ],
+    "settings": [
+      {
+        "key": "model",
+        "title": "Summary model",
+        "type": "string",
+        "default": "",
+        "description": "A model id of your default provider. Empty uses your default model; a small, fast one is enough."
+      },
+      {
+        "key": "language",
+        "title": "Summary language",
+        "type": "string",
+        "default": "",
+        "description": "For example English. Empty writes each summary in the language you used in the session."
+      }
+    ]
+  },
+  "capabilities": [
+    {
+      "kind": "agent:read",
+      "reason": "Lists the project's open sessions."
+    },
+    {
+      "kind": "agent:transcripts",
+      "reason": "Reads each session to summarize it."
+    },
+    {
+      "kind": "agent:launch",
+      "reason": "Asks your default model for the summaries. It starts no sessions."
+    },
+    {
+      "kind": "agent:control",
+      "reason": "Archives or opens the session you press the button of."
+    },
+    {
+      "kind": "workspace:read",
+      "reason": "Follows the project you are in and lists your projects to choose from."
+    },
+    {
+      "kind": "workspace:worktrees",
+      "reason": "Deletes an archived session's worktree when you choose that. It creates and merges none."
+    },
+    {
+      "kind": "storage:own",
+      "reason": "Keeps summaries, so unchanged sessions are not summarized again."
+    },
+    {
+      "kind": "settings:own",
+      "reason": "Reads the summary model and language you chose."
+    }
+  ]
+}
