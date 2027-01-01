@@ -1,0 +1,38 @@
+{
+  "manifestVersion": 1,
+  "id": "lounge",
+  "name": "Lounge",
+  "version": "1.0.0",
+  "description": "Chat with other people who use SOCode while your agents work.",
+  "author": { "name": "SOCode", "url": "https://socode.dev" },
+  "license": "Apache-2.0",
+  "repository": "https://github.com/socodehq/official-plugins/tree/main/plugins/lounge",
+  "icon": "images/icon.svg",
+  "screenshots": [
+    {
+      "path": "images/rooms.jpg",
+      "alt": "The Lounge panel twice: messages in #general on a dark theme, and a link and a photo in #showcase on a light one",
+      "caption": "Talk, show what you made and ask for help, with your agents in sight."
+    }
+  ],
+  "keywords": ["chat", "community", "help", "waiting"],
+  "categories": ["productivity"],
+  "engines": { "socode": ">=0.1.29" },
+  "execution": "script",
+  "pluginApi": 1,
+  "main": "main.js",
+  "contributes": {
+    "panels": [{ "id": "lounge", "title": "Lounge", "icon": "message-multiple", "area": "right", "entry": "panel.html" }],
+    "statusItems": [{ "id": "mentions", "text": "Lounge", "tooltip": "Mentions you have not read. Open the Lounge in the right panel." }],
+    "events": [{ "on": "agent.statusChanged" }]
+  },
+  "capabilities": [
+    { "kind": "net", "hosts": ["chat.socode.dev"], "reason": "Connects to the chat. Your code, prompts and project names are never sent." },
+    { "kind": "secrets:own", "reason": "Keeps your sign-in to the Lounge in the keychain." },
+    { "kind": "storage:own", "reason": "Remembers your options, what you have read and whom you blocked." },
+    { "kind": "agent:read", "reason": "Shows above the message field whether your agents are still working. Only if you turn it on do others see that you are waiting." },
+    { "kind": "notifications:show", "reason": "Tells you when someone mentions you." },
+    { "kind": "browser:open", "reason": "Opens links, photos and GitHub's sign-in page when you click them." },
+    { "kind": "clipboard:write", "reason": "Copies a message, code or your sign-in code when you press Copy." }
+  ]
+}
