@@ -1,0 +1,14 @@
+{
+  "tagline": "Chat with other SOCode users while your agents work.",
+  "build": {
+    "kind": "none"
+  },
+  "files": [
+    "main.js",
+    "panel.html",
+    "panel.js",
+    "panel.css",
+    "images"
+  ],
+  "support": "https://github.com/socodehq/official-plugins/issues"
+}
