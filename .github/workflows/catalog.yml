@@ -17,7 +17,7 @@ permissions:
 
 env:
   # The socode-catalog tool, pinned: raise it with the plugins that need it.
-  SOCODE_REF: cd7d9f0c86a9515610ea1f8b75e92ef7dcb1b81d
+  SOCODE_REF: d369163f98574703b1316733e0befba1be5c741a
 
 jobs:
   # What to publish of the community shelf: its main branch now. This

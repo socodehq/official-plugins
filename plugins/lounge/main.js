@@ -40,10 +40,13 @@ export default function activate(socode) {
   let suggested = true;
   let noticed = 0;
   let asks = 0;
+  /** What the last large answer carried. Giving it back shows the server that we read it. */
+  let got;
   const waits = new Map();
   const parcels = new Map();
   const images = new Map();
   const agents = new Map();
+  let inFront = new Set();
 
   const store = (key, value) => socode.storage.set({ key, value }).catch(() => {});
   const tell = (message) => {
@@ -57,6 +60,7 @@ export default function activate(socode) {
     seen = (await get("seen")) ?? {};
     suggested = !!(await get("suggested"));
     token = (await socode.secrets.get({ name: "session" })).value ?? null;
+    endSession();
     await refreshAgents();
     if (token && options.notify) connect();
   })().catch((error) => socode.log.error("could not start:", error.code ?? error.name));
@@ -66,7 +70,7 @@ export default function activate(socode) {
   const http = async (method, path, body, more = {}) => {
     const answer = await socode.net.fetch({
       url: SERVER + path, method, timeoutMs: 30_000, ...(body !== undefined && { body }),
-      headers: { ...(body !== undefined && { "Content-Type": "application/json" }), ...(token && !more.anonymous && { Authorization: `Bearer ${token}` }) },
+      headers: { ...(body !== undefined && { "Content-Type": "application/json" }), ...((more.as ?? (!more.anonymous && token)) && { Authorization: `Bearer ${more.as ?? token}` }) },
     });
     return answer;
   };
@@ -149,6 +153,17 @@ export default function activate(socode) {
     waits.clear();
     old?.close(1000).catch(() => {});
   }
+  let ending;
+  /** Ends on the server the sign-in that was given up here, and tries again until it answers. */
+  async function endSession() {
+    clearTimeout(ending);
+    const ended = (await socode.secrets.get({ name: "ended" }).catch(() => ({}))).value;
+    if (!ended) return;
+    const answer = await http("DELETE", "/v1/session", undefined, { as: ended }).catch(() => null);
+    // 401: it is over already.
+    if (answer && (answer.status < 300 || answer.status === 401)) await socode.secrets.delete({ name: "ended" }).catch(() => {});
+    else ending = setTimeout(endSession, 5 * 60_000);
+  }
   async function signedOut() {
     token = null;
     snapshot = null;
@@ -171,7 +186,7 @@ export default function activate(socode) {
         clearTimeout(timer);
         resolve(answer);
       });
-      socket.send(JSON.stringify({ ...body, re })).catch(() => {
+      socket.send(JSON.stringify({ ...body, re, got })).catch(() => {
         waits.get(re)?.(fail("offline", "You are offline."));
         waits.delete(re);
       });
@@ -202,6 +217,7 @@ export default function activate(socode) {
     } catch {
       return;
     }
+    if (message.seal) got = message.seal;
     if (message.re !== undefined) {
       waits.get(message.re)?.(message.ok !== undefined ? { ok: message.ok } : { error: message.error });
       waits.delete(message.re);
@@ -258,21 +274,27 @@ export default function activate(socode) {
   // ---- Agents: shown on this Mac only
 
   const working = () => [...agents.values()].some((a) => a.state === "working");
-  /** As SOCode has them now. It lists the project in front only, so `fresh` alone drops the others. */
-  async function refreshAgents(fresh) {
-    const { sessions } = await socode.agents.sessions({}).catch(() => ({}));
-    if (!sessions) return;
-    const found = new Set(sessions.map((s) => s.id));
-    if (fresh) for (const id of agents.keys()) if (!found.has(id)) agents.delete(id);
-    for (const s of sessions) agent(s.id, s.status, String(s.title ?? ""));
+  /** As SOCode has them now: those of every project, and which of them are in the one in front. */
+  async function refreshAgents() {
+    const [all, here] = await Promise.all([socode.agents.sessions({ all: true }), socode.agents.sessions({})]).catch(() => []);
+    if (!all?.sessions) return;
+    const found = new Set(all.sessions.map((s) => s.id));
+    inFront = new Set((here?.sessions ?? []).map((s) => s.id));
+    for (const id of agents.keys()) if (!found.has(id)) agents.delete(id);
+    for (const s of all.sessions) agent(s.id, s.status, String(s.title ?? ""), String(s.project ?? ""));
   }
-  function agent(id, state, title) {
+  function agent(id, state, title, project) {
     if (state === "archived") return void agents.delete(id);
     const old = agents.get(id);
     const next = state === "running" ? "working" : state === "waiting" ? "approval" : old && old.state !== "idle" ? "done" : "idle";
-    agents.set(id, { title: title || old?.title || "", state: next, from: old && old.state === next ? old.from : Date.now() });
+    agents.set(id, { title: title || old?.title || "", project: project || old?.project || "", state: next, from: old && old.state === next ? old.from : Date.now() });
   }
-  const strip = () => [...agents].filter(([, a]) => a.state !== "idle").slice(0, 20).map(([id, a]) => ({ id, title: a.title.slice(0, 120), state: a.state, from: a.from }));
+  const RANK = { approval: 0, done: 1, working: 2 };
+  /** The project's name only where it is not the one in front. */
+  const place = (id, { project }) => (inFront.has(id) ? "" : project.split(/[\\/]/).filter((part) => part && part !== "~").pop() ?? "").slice(0, 60);
+  /** The most urgent first: what waits for you, what finished, what has worked longest. */
+  const strip = () => [...agents].filter(([, a]) => a.state !== "idle").sort(([, a], [, b]) => RANK[a.state] - RANK[b.state] || a.from - b.from).slice(0, 50)
+    .map(([id, a]) => ({ id, title: a.title.slice(0, 120), project: place(id, a), state: a.state, from: a.from }));
   function agentsChanged() {
     tell({ ev: "agents", agents: strip() });
     if (options.share && socket?.open) ask({ op: "state", waiting: working() });
@@ -280,11 +302,11 @@ export default function activate(socode) {
   /** A change can be missed, and one that comes while the page is hidden never reaches it. */
   async function checkAgents(always) {
     const before = JSON.stringify(strip());
-    await refreshAgents(false);
+    await refreshAgents();
     if (always || JSON.stringify(strip()) !== before) agentsChanged();
   }
   setInterval(() => {
-    if ((visible || options.share) && strip().some((a) => a.state !== "done")) checkAgents(false);
+    if ((visible || options.share) && strip().length) checkAgents(false);
   }, 5000);
   async function suggest(id) {
     const a = agents.get(id);
@@ -296,7 +318,7 @@ export default function activate(socode) {
   socode.events.on("agent.statusChanged", async ({ session, status: now }) => {
     await loaded;
     agent(session, now);
-    if (agents.has(session) && !agents.get(session).title) await refreshAgents(false);
+    if (agents.has(session) && !agents.get(session).title) await refreshAgents();
     if (now === "running" && !suggested) setTimeout(() => suggest(session).catch(() => {}), LONG_RUN);
     agentsChanged();
   });
@@ -378,7 +400,7 @@ export default function activate(socode) {
   const handlers = {
     async hello() {
       await loaded;
-      await refreshAgents(true);
+      await refreshAgents();
       // A new page needs the rooms as they are now, even when the last one closed without a word.
       visible = false;
       snapshot = null;
@@ -426,8 +448,10 @@ export default function activate(socode) {
       return auth();
     },
     async signOut() {
-      await http("DELETE", "/v1/session").catch(() => {});
+      // Kept until the server has heard of it, so that signing out offline ends the sign-in there too.
+      if (token) await socode.secrets.set({ name: "ended", value: token }).catch(() => {});
       await signedOut();
+      await endSession();
       return true;
     },
     async signOutAll() {
@@ -459,9 +483,20 @@ export default function activate(socode) {
       await store("seen", seen);
       return true;
     },
+    /** One that finished was seen, or all of them without an `id`. */
     async dismiss({ id }) {
-      if (agents.get(id)?.state === "done") agents.get(id).state = "idle";
+      for (const [key, a] of agents) if (a.state === "done" && (id === undefined || key === id)) a.state = "idle";
       return strip();
+    },
+    async openAgent({ id }) {
+      if (!agents.has(id)) return strip();
+      try {
+        await socode.agents.focus({ session: id });
+      } catch (error) {
+        socode.log.warn("openAgent failed:", error?.code ?? "");
+        return fail("agent", "SOCode could not open this conversation.");
+      }
+      return handlers.dismiss({ id });
     },
     async copy({ text }) {
       await socode.clipboard.write({ text: String(text).slice(0, 10_000) });

@@ -333,19 +333,46 @@ function card(c, m) {
   return a;
 }
 
+const AGENT = { approval: "needs you", done: "finished", working: "working" };
+const agentMark = (state) => h("span", { class: `mk ${state}-t` }, state === "working" ? h("span", { class: "lg-spin" }) : icon(state === "approval" ? "alert" : "check"));
+async function agentAsk(op, id) {
+  const answer = await post(op, { id });
+  if (answer?.error) return toast(answer.error.message);
+  S.agents = answer ?? S.agents;
+  drawAgents();
+}
+/** An agent's line: a click opens its chat. `whole` has the line to itself. */
+const agentRow = (a, whole) => h("div", { class: `lg-agr ${whole ? "whole" : ""}` },
+  h("button", { class: "lg-agb", "data-key": a.id, title: `Open this chat: ${a.title || "Agent"}`, onclick: () => agentAsk("openAgent", a.id) },
+    agentMark(a.state),
+    h("span", { class: "n" }, a.title || "Agent"),
+    a.project ? h("span", { class: "p" }, a.project) : null,
+    a.state === "working" ? h("span", { class: "s", "data-from": a.from }, elapsed(a.from)) : h("span", { class: `s ${a.state}-t` }, AGENT[a.state]),
+    whole ? icon("chevron") : null),
+  whole && a.state === "done" ? iconButton("close", "Dismiss", () => agentAsk("dismiss", a.id)) : null);
 function drawAgents() {
-  const rank = { approval: 0, done: 1, working: 2 };
-  const all = [...S.agents].sort((a, b) => rank[a.state] - rank[b.state]);
+  const all = S.agents;
+  if (all.length < 2) S.allAgents = false;
   if (!all.length) return agentBox.replaceChildren();
   const end = atEnd();
-  agentBox.replaceChildren(h("div", { class: `lg-ag ${all[0].state}`, role: "status" }, (S.allAgents ? all : all.slice(0, 1)).map((a, i) =>
-    h("div", { class: "lg-agr" },
-      h("span", { class: `mk ${a.state}-t` }, a.state === "working" ? h("span", { class: "lg-spin" }) : icon(a.state === "approval" ? "alert" : "check")),
-      h("span", { class: "n" }, a.title || "Agent"),
-      a.state === "working" ? h("span", { class: "s", "data-from": a.from }, elapsed(a.from)) : h("span", { class: `s ${a.state}-t` }, a.state === "approval" ? "needs you" : "finished"),
-      h("span", { class: "lg-sp" }),
-      i === 0 && all.length > 1 ? h("button", { class: "lg-more", title: "All your agents", "aria-expanded": String(S.allAgents), onclick: () => { S.allAgents = !S.allAgents; drawAgents(); } }, S.allAgents ? "Less" : `+${all.length - 1}`) : null,
-      a.state === "done" ? iconButton("close", "Dismiss", async () => { S.agents = (await post("dismiss", { id: a.id })) ?? S.agents; drawAgents(); }) : null))));
+  const top = agentBox.querySelector(".lg-agl")?.scrollTop ?? 0;
+  const key = agentBox.contains(document.activeElement) ? document.activeElement.dataset.key : null;
+  const box = h("div", { class: "lg-ag", role: "group", "aria-label": "Your agents" });
+  if (all.length === 1) box.append(agentRow(all[0], true));
+  else {
+    const counts = Object.keys(AGENT).map((state) => [state, all.filter((a) => a.state === state).length]).filter(([, n]) => n);
+    const label = `${S.allAgents ? "Hide" : "Show"} all your agents: ${counts.map(([state, n]) => `${n} ${state === "approval" && n > 1 ? "need you" : AGENT[state]}`).join(", ")}`;
+    const toggle = () => { S.allAgents = !S.allAgents; drawAgents(); };
+    const finished = all.filter((a) => a.state === "done").length;
+    box.append(h("div", { class: "lg-agh" },
+      S.allAgents ? [h("span", { class: "t" }, many(all.length, "agent")), finished > 1 ? h("button", { class: "lg-more", "data-key": "clear", onclick: () => agentAsk("dismiss") }, "Clear finished") : null, h("span", { class: "lg-sp" })] : agentRow(all[0], false),
+      h("button", { class: "lg-agc", "data-key": "all", title: label, "aria-label": label, "aria-expanded": String(S.allAgents), onclick: toggle },
+        counts.map(([state, n]) => h("span", { class: `c ${state}-t` }, agentMark(state), n)), icon(S.allAgents ? "chevron up" : "chevron down"))));
+    if (S.allAgents) box.append(h("div", { class: "lg-agl" }, all.map((a) => h("div", { class: `lg-agw ${a.state}` }, agentRow(a, true)))));
+  }
+  agentBox.replaceChildren(box);
+  if (S.allAgents) box.querySelector(".lg-agl").scrollTop = top;
+  if (key) [...box.querySelectorAll("[data-key]")].find((e) => e.dataset.key === key)?.focus();
   if (end) toEnd();
 }
 const elapsed = (from) => ((s) => `${Math.floor(s / 60)}m ${String(s % 60).padStart(2, "0")}s`)(Math.max(0, Math.floor((Date.now() - from) / 1000)));

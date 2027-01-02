@@ -17,6 +17,7 @@ html, body { height: 100%; margin: 0; background: var(--bg); overflow: hidden; -
 .i-check { --m: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0zM8 12.5l2.7 2.5L16 9.5'/%3E%3C/svg%3E"); }
 .i-alert { --m: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0zM12 7.5v5M12 16h.01'/%3E%3C/svg%3E"); }
 .i-reply { --m: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 5 4 10l5 5M4 10h9a7 7 0 0 1 7 7v2'/%3E%3C/svg%3E"); }
+.i-chevron { --m: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 5l7 7-7 7'/%3E%3C/svg%3E"); } .i-chevron.down { transform: rotate(90deg); } .i-chevron.up { transform: rotate(-90deg); }
 .i-copy { --m: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 9h9a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2h-7a2 2 0 0 1-2-2zM5 15a1 1 0 0 1-1-1V6a2 2 0 0 1 2-2h8a1 1 0 0 1 1 1'/%3E%3C/svg%3E"); }
 .i-edit { --m: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 20l1-4L16.5 4.5a2.1 2.1 0 0 1 3 3L8 19z'/%3E%3C/svg%3E"); }
 .lg { position: relative; display: flex; flex-direction: column; height: 100%; min-width: 0;
@@ -96,13 +97,24 @@ html, body { height: 100%; margin: 0; background: var(--bg); overflow: hidden; -
 
 /* Your agents: the one thing only this chat has. */
 .lg-foot { position: relative; flex: none; padding: 0 10px 10px; }
-.lg-ag { border-radius: 11px 11px 0 0; margin: 0 8px; background: color-mix(in srgb, var(--ink) 4.5%, transparent); transition: background 300ms; }
-.lg-ag.approval { background: color-mix(in srgb, var(--amber) 15%, transparent); }
-.lg-ag.done { background: color-mix(in srgb, var(--teal) 14%, transparent); }
-.lg-agr { display: flex; align-items: center; gap: 8px; min-height: 32px; padding: 0 5px 0 10px; font-size: 12px; }
-.lg-agr .n { font-weight: 550; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .lg-agr .s { color: color-mix(in srgb, var(--ink) 58%, transparent); white-space: nowrap; font-variant-numeric: tabular-nums; }
-.lg-agr .approval-t { color: var(--amber); } .lg-agr .done-t { color: var(--teal); }
-.lg-agr .mk { flex: none; width: 14px; height: 14px; display: grid; place-items: center; }
+.lg-ag { border-radius: 11px 11px 0 0; margin: 0 8px; background: color-mix(in srgb, var(--ink) 4.5%, transparent); overflow: hidden; }
+.lg-agh { display: flex; align-items: center; min-height: 32px; } .lg-agh .t { padding-left: 10px; font-size: 12px; font-weight: 550; color: color-mix(in srgb, var(--ink) 58%, transparent); } .lg-agh .lg-more { margin-left: 6px; }
+.lg-agr { display: flex; align-items: center; flex: 1; min-width: 0; font-size: 12px; } .lg-agr .lg-ib { flex: none; margin-right: 4px; }
+.lg-agb { display: flex; align-items: center; gap: 8px; flex: 1; min-width: 0; height: 32px; padding: 0 8px 0 10px !important; text-align: left; }
+.lg-agb:hover, .lg-agc:hover { background: color-mix(in srgb, var(--ink) 5%, transparent) !important; }
+.lg-agb:focus-visible, .lg-agc:focus-visible { outline-offset: -2px !important; }
+.lg-agb .n { font-weight: 550; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lg-agb .p { flex: none; max-width: 84px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: color-mix(in srgb, var(--ink) 50%, transparent); }
+.lg-agb .s { flex: none; color: color-mix(in srgb, var(--ink) 58%, transparent); white-space: nowrap; font-variant-numeric: tabular-nums; } .whole .s { margin-left: auto; }
+.lg-agb > .mi { width: 11px; height: 11px; opacity: .5; }
+.lg-agc { display: flex; align-items: center; gap: 9px; flex: none; height: 32px; padding: 0 10px 0 8px !important; }
+.lg-agc .c { display: flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 600; font-variant-numeric: tabular-nums; } .lg-agc > .mi { width: 11px; height: 11px; opacity: .6; }
+.lg-agl { max-height: 178px; overflow-y: auto; padding: 0 4px 4px; }
+.lg-agw { border-radius: 7px; overflow: hidden; } .lg-agw + .lg-agw { margin-top: 1px; }
+.lg-agw.approval { background: color-mix(in srgb, var(--amber) 12%, transparent); } .lg-agw.done { background: color-mix(in srgb, var(--teal) 11%, transparent); }
+.lg-agw .lg-agb { height: 31px; padding-left: 6px !important; }
+.lg-ag .approval-t { color: var(--amber); } .lg-ag .done-t { color: var(--teal); }
+.lg-ag .mk { flex: none; width: 14px; height: 14px; display: grid; place-items: center; }
 .lg-spin { width: 13px; height: 13px; border-radius: 50%; border: 1.7px solid color-mix(in srgb, var(--ink) 20%, transparent); border-top-color: color-mix(in srgb, var(--ink) 85%, transparent); animation: sc-spin .9s linear infinite; }
 @keyframes sc-spin { to { transform: rotate(360deg); } }
 .lg-go { height: 23px; padding: 0 9px !important; border-radius: 6px; font-size: 11.5px !important; font-weight: 550 !important; white-space: nowrap; background: color-mix(in srgb, var(--ink) 10%, transparent) !important; }

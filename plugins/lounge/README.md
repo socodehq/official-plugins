@@ -14,8 +14,8 @@ enter the code on GitHub's page; others see your GitHub name and picture.
   first, so the place and camera stored in the file do not go along.
 - **Mentions**: type `@` and a name. When the Lounge is closed, a mention of you shows a notice and a
   count in the Plugins menu. You can turn this off.
-- **Your agents** show above the message field, with a green line when one finishes. What you were
-  writing stays.
+- **Your agents** show above the message field, those of every project: which ones need you, have
+  finished or still work. Click one to open its chat. What you were writing stays.
 - **Block** someone to stop seeing them, or **Report** a message. Messages that several people report
   are hidden until a moderator has looked.
 
@@ -28,9 +28,10 @@ enter the code on GitHub's page; others see your GitHub name and picture.
   you can leave the list of people online with **Show me as online**.
 - The server keeps your GitHub id, name and account age, your messages, photos and reactions, and a
   hash of your sign-in. Messages are deleted after 30 days. **Delete my data…** in the menu removes
-  all of this at once.
-- What stays after that: reports you made and counters for limits, without your name, for up to 30 days; a ban, or a mute until
-  it ends; and for 90 days a record of what a moderator did, with account numbers only.
+  all of this at once. Our host can restore the database for 30 more days; after that it is gone for
+  good.
+- What stays after that: reports you made and counters for limits, without your name, for up to
+  30 days; a ban, or a mute until it ends; and for 90 days a record of what a moderator did, with account numbers only.
 - The Lounge asks GitHub for no permissions: it learns only your public profile.
 - Link previews are fetched by the Lounge's server, so a site does not see who reads the chat.
 

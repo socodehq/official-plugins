@@ -17,13 +17,13 @@ const TOKEN = "t".repeat(43);
 const PHOTO = "p".repeat(43);
 let copies = 0;
 
-async function start({ token = null, stored = {}, sessions = [], routes = {}, deaf = false, refuse = {} } = {}) {
+async function start({ token = null, stored = {}, sessions = [], routes = {}, secrets: kept = {}, deaf = false, refuse = {} } = {}) {
   const { default: activate } = await import(`data:text/javascript,${encodeURIComponent(`${source}\n// ${copies++}`)}`);
   const calls = [];
   const sent = [];
   const posted = [];
   const events = {};
-  const secrets = new Map(token ? [["session", token]] : []);
+  const secrets = new Map([...(token ? [["session", token]] : []), ...Object.entries(kept)]);
   const store = new Map(Object.entries(stored));
   const sockets = [];
   let onMessage;
@@ -31,7 +31,14 @@ async function start({ token = null, stored = {}, sessions = [], routes = {}, de
   activate({
     storage: { get: async ({ key }) => ({ value: store.get(key) ?? null }), set: async ({ key, value }) => void store.set(key, value) },
     secrets: { get: async ({ name }) => ({ value: secrets.get(name) ?? null }), set: async ({ name, value }) => void secrets.set(name, value), delete: async ({ name }) => void secrets.delete(name) },
-    agents: { sessions: async () => ({ sessions }) },
+    agents: {
+      sessions: async ({ all }) => ({ sessions: sessions.filter((s) => all || (s.project ?? "/w/front") === "/w/front") }),
+      focus: async ({ session }) => {
+        calls.push(["focus", session]);
+        if (refuse.focus) throw Object.assign(new Error("no"), { code: "not_found" });
+        return {};
+      },
+    },
     events: { on: (name, fn) => (events[name] = fn) },
     statusItem: { update: note("status") },
     notifications: { show: note("notice") },
@@ -194,6 +201,30 @@ test("an agent that stopped while the page was hidden, or unheard, is not shown 
   assert.deepEqual(shown(), []);
 });
 
+test("agents of every project show, the most urgent first, and a click opens the chat", async () => {
+  const sessions = [
+    { id: "s1", title: "Here", status: "running", project: "/w/front" },
+    { id: "s2", title: "There", status: "running", project: "/w/other" },
+    { id: "s3", title: "Asks", status: "waiting", project: "/w/other" },
+    { id: "s4", title: "Quiet", status: "idle", project: "/w/other" },
+  ];
+  const refuse = {};
+  const p = await start({ sessions, refuse });
+  const { agents } = await p.ask({ op: "hello" });
+  assert.deepEqual(agents.map((a) => [a.id, a.state, a.project]), [["s3", "approval", "other"], ["s1", "working", ""], ["s2", "working", "other"]]);
+  for (const s of sessions) s.status = "idle";
+  for (const s of ["s1", "s2", "s3"]) await p.events["agent.statusChanged"]({ session: s, status: "idle" });
+  const left = (strip) => strip.map((a) => a.id).sort();
+  assert.deepEqual(left(await p.ask({ op: "openAgent", id: "s2" })), ["s1", "s3"], "seen, so it leaves");
+  assert.deepEqual(p.calls.filter(([op]) => op === "focus"), [["focus", "s2"]]);
+  await p.ask({ op: "openAgent", id: "made up" });
+  assert.equal(p.calls.filter(([op]) => op === "focus").length, 1, "only agents it shows");
+  refuse.focus = true;
+  assert.equal((await p.ask({ op: "openAgent", id: "s1" })).error.code, "agent");
+  assert.deepEqual(left(await p.ask({ op: "dismiss", id: "s3" })), ["s1"]);
+  assert.deepEqual(await p.ask({ op: "dismiss" }), []);
+});
+
 test("the rooms come again when the page asks for them", async () => {
   const p = await start();
   await p.ask({ op: "hello" });
@@ -252,10 +283,25 @@ test("a sign-in that ended while the Mac was offline is noticed after all", asyn
   assert.equal(p.secrets.size, 0);
 });
 
-test("signing out forgets the sign-in even without a connection", async () => {
+test("signing out without a connection still ends the sign-in on the server later", async () => {
   const p = await start({ token: TOKEN, routes: { "DELETE /v1/session": () => { throw new Error("offline"); } } });
   await p.ask({ op: "signOut" });
-  assert.equal(p.secrets.size, 0);
+  assert.deepEqual([...p.secrets.keys()], ["ended"]);
+  assert.equal((await p.ask({ op: "hello" })).auth.state, "out");
+  const q = await start({ secrets: { ended: TOKEN }, routes: { "DELETE /v1/session": { status: 204 } } });
+  await settle();
+  assert.equal(q.of("fetch").find((f) => f.method === "DELETE").headers.Authorization, `Bearer ${TOKEN}`);
+  assert.equal(q.secrets.size, 0);
+  assert.equal((await q.ask({ op: "hello" })).auth.state, "out");
+});
+
+test("the seal of a large answer goes back with the next request", async () => {
+  const p = await start();
+  await p.ask({ op: "hello" });
+  await settle();
+  p.sockets[0].hear({ re: 999, seal: "s1", ok: {} });
+  await p.ask({ op: "ask", ask: { op: "people" } });
+  assert.equal(p.sent.at(-1).got, "s1");
 });
 
 test("large answers come in slices that fit a panel message", async () => {

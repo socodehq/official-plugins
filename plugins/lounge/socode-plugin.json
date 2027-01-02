@@ -10,14 +10,34 @@
   "icon": "images/icon.svg",
   "screenshots": [
     {
+      "path": "images/window.jpg",
+      "alt": "SOCode with the Lounge open in the right panel: people talk in #general while agents work in three projects",
+      "caption": "The Lounge lives in the right panel, next to your agents."
+    },
+    {
+      "path": "images/agents.jpg",
+      "alt": "The Lounge with the agents above the message field: one needs you, one has finished, two still work",
+      "caption": "See which agent needs you without leaving the conversation."
+    },
+    {
       "path": "images/rooms.jpg",
-      "alt": "The Lounge panel twice: messages in #general on a dark theme, and a link and a photo in #showcase on a light one",
-      "caption": "Talk, show what you made and ask for help, with your agents in sight."
+      "alt": "The three rooms side by side: #general, #showcase on a light theme, and #help",
+      "caption": "Talk, show what you made and ask for help."
+    },
+    {
+      "path": "images/showcase.jpg",
+      "alt": "A photo of a habit tracker and a link with a preview in #showcase, with replies and reactions",
+      "caption": "Share photos and links, and hear what others think."
+    },
+    {
+      "path": "images/safe.jpg",
+      "alt": "The menu of a message, with Copy text, Block and Report message",
+      "caption": "Your code stays with you, and you can block or report anyone."
     }
   ],
   "keywords": ["chat", "community", "help", "waiting"],
   "categories": ["productivity"],
-  "engines": { "socode": ">=0.1.29" },
+  "engines": { "socode": ">=0.1.30" },
   "execution": "script",
   "pluginApi": 1,
   "main": "main.js",
@@ -31,6 +51,7 @@
     { "kind": "secrets:own", "reason": "Keeps your sign-in to the Lounge in the keychain." },
     { "kind": "storage:own", "reason": "Remembers your options, what you have read and whom you blocked." },
     { "kind": "agent:read", "reason": "Shows above the message field whether your agents are still working. Only if you turn it on do others see that you are waiting." },
+    { "kind": "agent:open", "reason": "Opens an agent's chat when you click it above the message field." },
     { "kind": "notifications:show", "reason": "Tells you when someone mentions you." },
     { "kind": "browser:open", "reason": "Opens links, photos and GitHub's sign-in page when you click them." },
     { "kind": "clipboard:write", "reason": "Copies a message, code or your sign-in code when you press Copy." }
