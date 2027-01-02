@@ -2,7 +2,7 @@
   "manifestVersion": 1,
   "id": "dracula-theme",
   "name": "Dracula for SOCode",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Dracula's dark palette, and its light Alucard sibling, for the app, the editor and terminals.",
   "license": "MIT",
   "categories": [
@@ -32,5 +32,17 @@
     "url": "https://socode.dev"
   },
   "repository": "https://github.com/socodehq/official-plugins/tree/main/plugins/dracula-theme",
-  "icon": "images/icon.svg"
+  "icon": "images/icon.svg",
+  "screenshots": [
+    {
+      "path": "images/dracula.jpg",
+      "alt": "A chat, a TypeScript file and a terminal in SOCode with the Dracula colors",
+      "caption": "Dracula"
+    },
+    {
+      "path": "images/light.jpg",
+      "alt": "A chat, a TypeScript file and a terminal in SOCode with the Alucard colors",
+      "caption": "Alucard"
+    }
+  ]
 }
