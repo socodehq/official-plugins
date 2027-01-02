@@ -27,6 +27,12 @@ cargo run --manifest-path ../socode/crates/socode-gpui/Cargo.toml -p socode-cata
   lint plugins --shelf official
 ```
 
+## Collections
+
+The first collection in `catalog/featured.json` is the store's large covers. The others, in their
+order, are the sections of the "Made by SOCode" shelf in SOCode and on socode.dev. A new plugin
+goes into one of them; what none names is listed under "More", and a theme joins `themes`.
+
 ## Stopping a plugin
 
 Add it to `catalog/killlist.json` and merge; every SOCode that is running stops it within an hour.
