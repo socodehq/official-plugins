@@ -3,8 +3,8 @@
     {
       "id": "made-by-socode",
       "title": "Made by SOCode",
-      "description": "Office files, PDFs and tables, a drawing board, a guard for your agents, a view of all your sessions, a chat and a dark theme.",
-      "plugins": ["socode.excalidraw", "socode.spreadsheet", "socode.word", "socode.pdf", "socode.csv", "socode.agent-guard", "socode.so-many-sessions", "socode.lounge", "socode.dracula-theme"]
+      "description": "Office files, PDFs and tables, a drawing board, a guard for your agents, a view of all your sessions, your Workers, a chat and a dark theme.",
+      "plugins": ["socode.excalidraw", "socode.spreadsheet", "socode.word", "socode.pdf", "socode.csv", "socode.agent-guard", "socode.so-many-sessions", "socode.cloudflare", "socode.lounge", "socode.dracula-theme"]
     },
     {
       "id": "files",
@@ -15,8 +15,8 @@
     {
       "id": "agents",
       "title": "For your agents",
-      "description": "Keep them safe and see what each one is doing.",
-      "plugins": ["socode.agent-guard", "socode.so-many-sessions"]
+      "description": "Keep them safe, see what each one is doing, and show them production.",
+      "plugins": ["socode.agent-guard", "socode.so-many-sessions", "socode.cloudflare"]
     },
     {
       "id": "break",
